@@ -1,7 +1,7 @@
 # Table of Contents
 * [**Home**][home]
 * [**Building TileDB**][Building-TileDB]
- * [Requirements](#requirements)
+ * [Requirements]([Building-TileDB](#requirements))
  * Build on Linux Ubuntu
  * Build on Mac OS X
  * Test If It Works
