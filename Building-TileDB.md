@@ -1,6 +1,6 @@
 # Requirements
 
-TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or MAC OS X. Moreover, it has been tested with g++ v.4.8.4 on Ubuntu and g++ v.5.3.0 on Mac OS X.
+TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.4.8.4 on Ubuntu and g++ v.5.3.0 on Mac OS X.
 
 Library Dependencies:
 * [zlib][zlin-link] (for compression)
