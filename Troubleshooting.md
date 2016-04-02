@@ -1,1 +1,1 @@
-Should you experience any problems with the TileDB installation or find any bugs, please send an email to Stavros Papadopoulos at **<stavrosp@csail.mit.edu>** with the subject starting with **[TileDB-trouble]**.
+If you experience any problems with the TileDB installation or find any bugs, contact Stavros Papadopoulos at **<stavrosp@csail.mit.edu>** with email subject starting with **[TileDB-trouble]**.
