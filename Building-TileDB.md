@@ -19,6 +19,8 @@ Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does no
 
 ### Step 1 - Install Homebrew
 
+First, you need to install [Homebrew][homebrew]. You can find the installation guidelines on its website, but an easy way to do it is by running the following command:
+
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 
@@ -30,3 +32,4 @@ Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does no
 [zlib-link]: http://www.zlib.net/
 [openssl-link]: https://www.openssl.org/
 [openmp-link]: http://openmp.org/
+[homebrew]: http://brew.sh/
