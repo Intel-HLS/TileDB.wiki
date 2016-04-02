@@ -19,9 +19,23 @@ Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does no
 
 ### Step 1 - Install Homebrew
 
-First, you need to install [Homebrew][homebrew]. You can find the installation guidelines on its website, but an easy way to do it is by running the following command:
+First, you need to install [Homebrew][homebrew], which is a nice package manager for Mac OS X. After installing Homebrew, you will be able to install packages to your Mac by running:
+
+    brew install <package-name>
+
+You can find the installation guidelines on its website, but an easy way to install Homebrew is by running the following command:
 
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+### Step 2 - Install Homebrew g++
+
+Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). 
+
+    brew reinstall gcc --without-multilib
+
+This will install the Homebrew g++ version 5.3.0, under directory:
+
+    /usr/local/bin/g++-5
 
 
 
