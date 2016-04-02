@@ -20,4 +20,4 @@ Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does no
 
 [zlib-link]: http://www.zlib.net/
 [openssl-link]: https://www.openssl.org/
-[OpenMP]: http://openmp.org/
+[openmp-link]: http://openmp.org/
