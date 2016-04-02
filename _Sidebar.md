@@ -1,5 +1,6 @@
 # Table of Contents
 * [**Home**][home]
+* - hello
 * [**Building TileDB**][Building-TileDB]
 * [**Code Organization**][Code-Organization]
 * [**Code Documentation**][Code-Documentation]
