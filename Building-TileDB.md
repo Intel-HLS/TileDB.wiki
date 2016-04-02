@@ -7,11 +7,11 @@ TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan**
 * [OpenSSL][openssl-link] (for the MD5 hash)
 * [OpenMP][openmp-link] (for parallel operations)
 
-# Building on Linux Ubuntu
+# Build on Linux Ubuntu
 
 
 
-# Building on Mac OS X
+# Build on Mac OS X
 
 Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, building TileDB as described above for Linux Ubuntu will fail. What you need to do first is to install another version of g++. We have tested TileDB with the Homebrew version of g++. 
 
