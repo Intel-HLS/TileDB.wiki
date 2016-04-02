@@ -29,14 +29,22 @@ You can find the installation guidelines on its website, but an easy way to inst
 
 ### Step 2 - Install Homebrew g++
 
-Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). 
+Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). Note that the `--without-multilib` flag is important: it will practically enable OpenMP for this compiler.
 
     brew reinstall gcc --without-multilib
 
-This will install the Homebrew g++ version 5.3.0, under directory:
+This will install the Homebrew g++ version 5.3.0, which can be found here:
 
     /usr/local/bin/g++-5
 
+If you try this at a much later time of this writing, the g++ version number will probably be different.
+
+### Step 2 - Install Required Libraries
+
+You need two libraries,  zlib and OpenSSL. Simply run
+
+    brew install lzlib
+    brew install openssl
 
 
 <a name=build-test />
