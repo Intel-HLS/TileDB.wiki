@@ -4,7 +4,7 @@ TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan**
 
 Library Dependencies:
 * [zlib][zlib-link] (for compression)
-* [openssl][openssl-link] (for the MD5 hash)
+* [OpenSSL][openssl-link] (for the MD5 hash)
 * [OpenMP][openmp-link] (for parallel operations)
 
 # Building on Linux Ubuntu
