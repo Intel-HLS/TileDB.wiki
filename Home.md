@@ -3,4 +3,4 @@ TileDB is a new system for efficient management of scientific data, i.e., of mas
 Visit the [TileDB website][tiledb-website]
 to learn more about TileDB, as well as to read the detailed documentation on the internal TileDB mechanics and the usage of the C API library.
 
-[tiledb-website]: http://istc-bigdata/tiledb/ 
+[tiledb-website]: http://istc-bigdata.org/tiledb/ 
