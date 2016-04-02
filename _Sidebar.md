@@ -1,7 +1,10 @@
 # Table of Contents
 * [**Home**][home]
- * hello
 * [**Building TileDB**][Building-TileDB]
+ * Requirements
+ * Build on Linux Ubuntu
+ * Build on Mac OS X
+ * Test If It Works
 * [**Code Organization**][Code-Organization]
 * [**Code Documentation**][Code-Documentation]
 * [**Code Testing**][Code-Testing]
