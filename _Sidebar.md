@@ -5,9 +5,7 @@
  * [Build on Linux Ubuntu][build-linux]
  * [Build on Mac OS X][build-mac]
  * [Test If It Works][build-test]
-* [**Code Organization**][Code-Organization]
-* [**Code Documentation**][Code-Documentation]
-* [**Code Testing**][Code-Testing]
+* [**Code**][code]
 * [**Troubleshooting**][Troubleshooting]
 
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
@@ -16,7 +14,5 @@
 [build-linux]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-linux
 [build-mac]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mac
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
-[Code-Organization]: https://github.com/Intel-HLS/TileDB/wiki/Code-Organization
-[Code-Documentation]: https://github.com/Intel-HLS/TileDB/wiki/Code-Documentation
-[Code-Testing]: https://github.com/Intel-HLS/TileDB/wiki/Code-Testing
+[code]: https://github.com/Intel-HLS/TileDB/wiki/Code
 [Troubleshooting]: https://github.com/Intel-HLS/TileDB/wiki/Troubleshooting
