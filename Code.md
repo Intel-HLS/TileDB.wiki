@@ -1,8 +1,14 @@
 <a name="organization"/>
-# Code Organization
+# Organization
+
+The code is organized into the following directories:
+* core: 
+  The core TileDB files
+* examples: 
+  The tutorial examples from the TileDB website
 
 <a name="documentation"/>
-# Code Documentation
+# Documentation
 
 <a name="testing"/>
-# Code Testing
+# Testing
