@@ -40,6 +40,6 @@ Then run the program:
 
 **Note:** The above would work on Linux Ubuntu. For Mac OS X, substitute `g++` with the new g++ compiler installed, e.g., `g++-5` as explained in the [Building TileDB][build-TileDB] section. Moreover you may have to set up the path to the header files of OpenSSL when compiling, e.g., 
 
-    
+    g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -c my_program.cc -o my_program.o
 
 [build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
