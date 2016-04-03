@@ -205,7 +205,7 @@ On one of our test machines, the actual command was:
 
 whereas in another one it was:
 
-    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/Cellar/openssl/1.0.2d_1/include/  -j 4
+    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/Cellar/openssl/1.0.2d_1/include/ -j 4
 
 To create the **examples**, run:
 
