@@ -37,3 +37,4 @@ We have set up the Google Test infrastructure for code testing for TileDB. All t
 
 [tiledb-website]: http://istc-bigdata.org/tiledb/ 
 [tiledb-tutorials]: http://istc-bigdata.org/tiledb/tutorials/
+[build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
