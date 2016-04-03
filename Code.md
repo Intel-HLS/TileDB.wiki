@@ -16,7 +16,7 @@ If you wish to dive into the implementation details of TileDB, we recommend the 
   Visit the [TileDB tutorials][tiledb-tutorials] and read the TileDB Mechanics 101 tutorial.
 * **Step 2 - Run all the TileDB examples**<br>
   Visit the [TileDB tutorials][tiledb-tutorials], read the TileDB C API tutorial, and run all the examples locally. Also try to study the code of the examples.
-* **Step 3 - Learn the C API code**<br>  
+* **Step 3 - Learn the C API code**<br>
   Read through files `core/include/c_api/constants.h`, `core/include/c_api/c_api.h` and `core/src/c_api/c_api.cc`
 * **Step 4 - Dive deeper into the rest of the classes**<br>
   For each C API function, follow the code and read through the rest of the files in `core/include` and `core/src`
