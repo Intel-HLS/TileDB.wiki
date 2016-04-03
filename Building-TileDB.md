@@ -88,7 +88,13 @@ Move the header and library files:
 
 This will reboot your system, and then you will be able to move the header and library files as described above.
 
-### Step 5 - Make
+### Step 5 - Install Doxygen
+
+If you wish to check the TileDB code documentation, you need Doxygen. Simply run:
+
+    brew install doxygen
+
+### Step 6 - Make
 
 Now you are ready to compile TileDB. To create the **TileDB C API library**, run
 
