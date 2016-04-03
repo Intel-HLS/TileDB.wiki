@@ -64,7 +64,7 @@ You first need to install two useful programs, [cmake][cmake-link] and [GNU wget
     brew install cmake
     brew install wget
 
-Then get the Google Test development release:
+Then get the [Google Test][google-test] development release:
 
     wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
     tar xf release-1.7.0.tar.gz
@@ -90,7 +90,7 @@ This will reboot your system, and then you will be able to move the header and l
 
 ### Step 5 - Install Doxygen
 
-If you wish to check the TileDB code documentation, you need Doxygen. Simply run:
+If you wish to check the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     brew install doxygen
 
@@ -115,6 +115,10 @@ To run the **code tests**, run:
     make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+
+Finally, you can create the Doxygen documentation by running:
+
+    make doxygen
 
 <a name=build-test />
 # Test If It Works
