@@ -48,9 +48,8 @@ Compile the sources:
 
 Move the header and library files:
 
-    sudo su
-    mv include/gtest /usr/include/gtest
-    mv libgtest_main.a libgtest.a /usr/lib/
+    sudo mv include/gtest /usr/include/gtest
+    sudo mv libgtest_main.a libgtest.a /usr/lib/
 
 ### Step 3 - Install Doxygen
 
@@ -160,9 +159,8 @@ Compile the sources. Make sure that the `CXX` and `CC` flags are set to your new
 
 Move the header and library files:
 
-    sudo su
-    mv include/gtest /usr/include/gtest
-    mv libgtest_main.so libgtest.so /usr/lib/
+    sudo mv include/gtest /usr/include/gtest
+    sudo mv libgtest_main.so libgtest.so /usr/lib/
 
 **Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to Utilities > Terminal from the menu at the top, and run the following commands:
 
