@@ -3,12 +3,29 @@
 
 The code is organized into the following directories:
 * `core`<br>
-  The core TileDB files
+  The files for the core TileDB storage manager.
 * `examples`<br> 
-  The tutorial examples from the TileDB website
+  The tutorial examples from the [TileDB website][tiledb-website]
+* `test`<br>
+  Google tests for TileDB
+* `doxygen`<br>
+  Contains the code documentation for the TileDB core header files.
+
+If you wish to dive into the implementation details of TileDB, we recommend the following steps:
+* **Step 1 - Learn the TileDB mechanics**<br>
+  Visit the [TileDB tutorials][tiledb-tutorials] and read the TileDB Mechanics 101 tutorial.
+* **Step 2 - Run all the TileDB examples**<br>
+  Visit the [TileDB tutorials][tiledb-tutorials], read the TileDB C API tutorial, and run all the examples locally. Also try to study the code of the examples.
+* **Step 3 - Learn the C API code**<br>  
+  Read through files `core/include/c_api/constants.h`, `core/include/c_api/c_api.h` and `core/src/c_api/c_api.cc`
+* **Step 4 - Dive deeper into the rest of the classes**<br>
+  For each C API function, follow the code and read through the rest of the files in `core/include` and `core/src`
 
 <a name="documentation"/>
 # Documentation
 
 <a name="testing"/>
 # Testing
+
+[tiledb-website]: http://istc-bigdata.org/tiledb/ 
+[tiledb-tutorials]: http://istc-bigdata.org/tiledb/tutorials/
