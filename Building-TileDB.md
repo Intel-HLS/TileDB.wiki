@@ -80,7 +80,6 @@ Move the header and library files:
 This will reboot your system, and then you will be able to move the header and library files as described above.
 
 ### Step 5 - Make
-<a name=build-test />
 
 Now you are ready to compile TileDB. To create the **TileDB C API library**, run
 
@@ -102,6 +101,7 @@ To run the **code tests**, run:
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
 
+<a name=build-test />
 # Test If It Works
 
 Try running the [tutorial][tutorial-link] examples, e.g.:
