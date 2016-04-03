@@ -110,7 +110,7 @@ This will create a directory `TileDB` in you current working directory, containi
 
 ### Step 7 - Build TileDB
 
-Now you are ready to compile TileDB. First go into the TileDB source file directory:
+Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
     cd <TileDB source file directory path>
 
