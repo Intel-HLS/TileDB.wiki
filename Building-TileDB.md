@@ -21,7 +21,88 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 <a name=build-linux />
 # Build on Linux Ubuntu
 
-TODO
+### Step 1 - Install zlib and OpenSSL
+
+Simply run
+
+    sudo apt-get install zlib1g-dev
+    sudo apt-get install libssl-dev
+
+### Step 2 - Install Google Test
+
+You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
+
+    sudo apt-get install cmake
+    sudo apt-get install wget
+
+Then get the [Google Test][google-test] development release:
+
+    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
+    tar xf release-1.7.0.tar.gz
+
+Compile the sources: 
+
+    cd googletest-release-1.7.0
+    cmake .
+    make
+
+Move the header and library files:
+
+    sudo su
+    mv include/gtest /usr/include/gtest
+    mv libgtest_main.a libgtest.a /usr/lib/
+
+### Step 3 - Install Doxygen
+
+If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
+
+    sudo apt-get install doxygen
+
+### Setp 4 - Clone the TileDB Repo
+
+Install `git` if have not already done so, by running:
+
+    sudo apt-get install git
+
+Then, run:
+
+    git clone https://github.com/Intel-HLS/TileDB.git
+
+This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
+
+### Step 5 - Build TileDB
+
+Now you are ready to build TileDB. First, enter the TileDB source file directory:
+
+    cd <TileDB source file directory path>
+
+Then, create the **TileDB C API library** by running
+
+    make -j X
+
+where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+
+On our test machine, the actual command was:
+
+    make -j 4
+
+To create the **examples**, run:
+
+    make examples -j 4
+
+To run the **code tests**, run:
+
+    make test -j 4
+
+To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+
+You can create the **Doxygen documentation** by running:
+
+    make doc
+
+Finally, you can **clean up** the built files by running:
+
+    make clean
 
 <a name=build-mac />
 # Build on Mac OS X
