@@ -1,7 +1,7 @@
 <a name=build-requirements />
 # Requirements
 
-TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.4.8.4 on Ubuntu and Homebrew g++ v.5.3.0 on Mac OS X.
+TileDB has been tested on **Ubuntu Linux** (v.15.10) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.5.2.1 on Ubuntu and Homebrew g++ v.5.3.0 on Mac OS X.
 
 ### Library Dependencies
 
@@ -39,6 +39,8 @@ You can find the installation guidelines on its website, but an easy way to inst
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 ### Step 2 - Install Homebrew g++
+
+(You may skip this step if you have a relatively recent g++ compiler installed with OpenMP support)
 
 Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). Note that the `--without-multilib` flag is important: it will enable OpenMP for this compiler.
 
@@ -94,13 +96,29 @@ If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen
 
     brew install doxygen
 
-### Step 6 - Make
+### Setp 6 - Clone the TileDB Repo
 
-Now you are ready to compile TileDB. To create the **TileDB C API library**, run
+Install `git` if have not already done so, by running:
+
+    brew install git
+
+Then, run:
+
+    git clone https://github.com/Intel-HLS/TileDB.git
+
+This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
+
+### Step 7 - Build TileDB
+
+Now you are ready to compile TileDB. First go into the TileDB source file directory:
+
+    cd <TileDB source file directory path>
+
+Then, create the **TileDB C API library** by running
 
     make CXX=g++-5 INCLUDE_PATHS=<header paths> LIBRARY_PATHS=<library paths> -j X
 
-properly substituting `<header paths>` with the appropriate paths to the header files of the installed libraries, `<library paths>` with the appropriate paths to the installed library binaries, and `X` with the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+and properly substituting `<header paths>` with the appropriate paths to the header files of the installed libraries, `<library paths>` with the appropriate paths to the installed library binaries, and `X` with the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
 On our test machine, the actual command was:
 
