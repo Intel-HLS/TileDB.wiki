@@ -111,7 +111,7 @@ should create a directory called `my_workspace` in your current working director
 
 Moreover, you can try running the current Google tests:
 
-  make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 which should show that all tests passed.
 
