@@ -7,6 +7,9 @@
  * [Test If It Works][build-test]
 * [**Using the TileDB C Library**][Using-TileDB]
 * [**Code**][code]
+ * [Organization][code-organization]
+ * [Documentation][code-documentation]
+ * [Testing][code-testing]
 * [**Troubleshooting**][Troubleshooting]
 
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
@@ -17,4 +20,7 @@
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
 [Using-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Using-the-TileDB-C-Library
 [code]: https://github.com/Intel-HLS/TileDB/wiki/Code
+[code-organization]: https://github.com/Intel-HLS/TileDB/wiki/Code#organization
+[code-documentation]: https://github.com/Intel-HLS/TileDB/wiki/Code#documentation
+[code-testing]: https://github.com/Intel-HLS/TileDB/wiki/Code#testing
 [Troubleshooting]: https://github.com/Intel-HLS/TileDB/wiki/Troubleshooting
