@@ -12,7 +12,7 @@ The code is organized into the following directories:
   Contains the code documentation for the TileDB core header files.
 
 If you wish to dive into the implementation details of TileDB, we recommend the following steps:
-* **Step 1 - Learn the TileDB mechanics**<br>
+* **Step 1 - Learn the TileDB internal mechanics**<br>
   Visit the [TileDB tutorials][tiledb-tutorials] and read the TileDB Mechanics 101 tutorial.
 * **Step 2 - Run all the TileDB examples**<br>
   Visit the [TileDB tutorials][tiledb-tutorials], read the TileDB C API tutorial, and run all the examples locally. Also try to study the code of the examples.
