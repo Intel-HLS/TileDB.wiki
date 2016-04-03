@@ -47,7 +47,7 @@ Simply run
     brew install lzlib
     brew install openssl
 
-### Step 4 - Install Google Test Library
+### Step 4 - Install Google Test
 
 You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
 
