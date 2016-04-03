@@ -104,7 +104,7 @@ To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` comm
 <a name=build-test />
 # Test If It Works
 
-Try running the [tutorial][tutorial-link] examples, e.g.:
+Try running the [tutorial][tutorial-link] examples. For example,
 
     ./examples/bin/release/tiledb_workspace_group_create
 
