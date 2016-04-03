@@ -23,14 +23,14 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 
 ### Step 1 - Install zlib and OpenSSL
 
-Simply run
+Simply run:
 
     sudo apt-get install zlib1g-dev
     sudo apt-get install libssl-dev
 
 ### Step 2 - Install Google Test
 
-You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
+You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
 
     sudo apt-get install cmake
     sudo apt-get install wget
