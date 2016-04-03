@@ -15,6 +15,6 @@
 [build-linux]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-linux
 [build-mac]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mac
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
-[Using-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Using-TileDB
+[Using-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Using-the-TileDB-C-Library
 [code]: https://github.com/Intel-HLS/TileDB/wiki/Code
 [Troubleshooting]: https://github.com/Intel-HLS/TileDB/wiki/Troubleshooting
