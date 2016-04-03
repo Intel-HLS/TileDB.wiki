@@ -27,6 +27,19 @@ Now, let's create a simple C++ program, called `my_program.cc`
 
 You can compile this program as follows:
 
+    g++ -c my_program.cc -o my_program.o
 
+You can link the object file, creating the binary program, as follows:
+
+    g++ my_program.o -o my_program -ltiledb -lz -lcrypto -fopenmp
+
+Then run the program:
+
+    ./my_program
+    TileDB Version: 0.1
+
+**Note:** The above would work on Linux Ubuntu. For Mac OS X, substitute `g++` with the new g++ compiler installed, e.g., `g++-5` as explained in the [Building TileDB][build-TileDB] section. Moreover you may have to set up the path to the header files of OpenSSL when compiling, e.g., 
+
+    
 
 [build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
