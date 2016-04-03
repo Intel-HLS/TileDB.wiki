@@ -6,7 +6,7 @@ First, build the TileDB library as described in the [Building TileDB][build-Tile
     sudo cp <local TileDB repo path>/core/incude/c_api/* /user/include/tiledb
     sudo cp <local TileDB repo path>/core/release/libtiledb.a /user/lib
 
-Now, let's create a simple C++ program, called `my_program.cc`
+Now, let's create a simple program, called `my_program.cc`
 
     #include <tiledb/c_api.h>
     #include <cstdio>
