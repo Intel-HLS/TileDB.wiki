@@ -13,7 +13,7 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 
 ### Other Software
 
-In case you wish to run the TileDB code tests, or check the TileDB code documentation, you will also need:
+In case you wish to run the TileDB code tests, or generate the TileDB code documentation, you will also need:
 
 * [Google Test][google-test] (for code testing)
 * [Doxygen][doxygen] (for code documentation)
@@ -30,7 +30,7 @@ Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does no
 
 ### Step 1 - Install Homebrew
 
-First, you need to install [Homebrew][homebrew], which is a nice package manager for Mac OS X. After installing Homebrew, you will be able to install packages to your Mac by running:
+First, you need to install [Homebrew][homebrew], which is a package manager for Mac OS X. After installing Homebrew, you will be able to install packages to your Mac by running:
 
     brew install <package-name>
 
@@ -40,7 +40,7 @@ You can find the installation guidelines on its website, but an easy way to inst
 
 ### Step 2 - Install Homebrew g++
 
-Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). Note that the `--without-multilib` flag is important: it will practically enable OpenMP for this compiler.
+Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). Note that the `--without-multilib` flag is important: it will enable OpenMP for this compiler.
 
     brew reinstall gcc --without-multilib
 
@@ -48,7 +48,7 @@ This will install the Homebrew g++ version 5.3.0, which can be found here:
 
     /usr/local/bin/g++-5
 
-If you try this at a much later time of this writing, the g++ version number will probably be different.
+Note that g++ is updated frequently so the g++ version number installed by Homebrew may be greater than 5.3.0.
 
 ### Step 3 - Install zlib and OpenSSL
 
@@ -90,7 +90,7 @@ This will reboot your system, and then you will be able to move the header and l
 
 ### Step 5 - Install Doxygen
 
-If you wish to check the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
+If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     brew install doxygen
 
