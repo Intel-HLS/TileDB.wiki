@@ -38,7 +38,7 @@ Then run the program:
     ./my_program
     TileDB Version: 0.1
 
-**Note:** The above would work on Linux Ubuntu. For Mac OS X, substitute `g++` with the new g++ compiler installed, e.g., `g++-5` as explained in the [Building TileDB][build-TileDB] section. Moreover you may have to set up the path to the header files of OpenSSL when compiling, e.g., 
+**Note:** The above would work on Linux Ubuntu. For Mac OS X, substitute `g++` with the new g++ compiler you installed as explained in the [Building TileDB][build-TileDB] section. Moreover you may have to set up the path to the header files of OpenSSL when compiling, e.g., 
 
     g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -c my_program.cc -o my_program.o
 
