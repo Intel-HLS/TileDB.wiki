@@ -59,7 +59,7 @@ Then get the Google Test development release:
     wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
     tar xf release-1.7.0.tar.gz
 
-Compile the sources. Make sure that the `CXX` and `CC` flags are se to your newly installed g++ and gcc compiler.
+Compile the sources. Make sure that the `CXX` and `CC` flags are set to your newly installed g++ and gcc compiler.
 
     cd googletest-release-1.7.0
     CXX=g++-5 CC=gcc-5 cmake .
@@ -71,18 +71,39 @@ Move the header and library files:
     mv include/gtest /usr/include/gtest
     mv libgtest_main.so libgtest.so /usr/lib/
 
-**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to Utilities > Terminal from the menu at the top, and run the following commands:
+**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to Utilities > Terminal from the menu at the top, and run the following commands:
 
     csrutil disable
     reboot 
 
 This will reboot your system, and then you will be able to move the header and library files as described above.
 
+### Step 5 - Make
 <a name=build-test />
+
+Now you are ready to compile TileDB. To create the **TileDB C API library**, run
+
+    make CXX=g++-5 INCLUDE_PATHS=<header paths> LIBRARY_PATHS=<library paths> -j X
+
+properly substituting `<header paths>` with the appropriate paths to the header files of the installed libraries, `<library paths>` with the appropriate paths to the installed library binaries, and `X` with the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+
+On our test machine, the actual command was:
+
+    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+
+To create the **examples**, run:
+
+    make examples CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+
+To run the **code tests**, run:
+
+    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+
+To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+
 # Test If It Works
 
-### Step 5 - Make
-
+You can run the tutorial examples, e.g., you 
 
 
 [zlib-link]: http://www.zlib.net/
