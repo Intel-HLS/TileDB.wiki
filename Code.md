@@ -2,9 +2,9 @@
 # Organization
 
 The code is organized into the following directories:
-* core: 
+* `core`<br>
   The core TileDB files
-* examples: 
+* `examples`<br> 
   The tutorial examples from the TileDB website
 
 <a name="documentation"/>
