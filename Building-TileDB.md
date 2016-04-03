@@ -116,9 +116,13 @@ To run the **code tests**, run:
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
 
-Finally, you can create the Doxygen documentation by running:
+You can create the Doxygen documentation by running:
 
-    make doxygen
+    make doc
+
+Finally, you can clean up the built files by running:
+
+    make clean
 
 <a name=build-test />
 # Test If It Works
