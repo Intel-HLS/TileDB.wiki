@@ -24,6 +24,12 @@ If you wish to dive into the implementation details of TileDB, we recommend the 
 <a name="documentation"/>
 # Documentation
 
+All the header files in `core/include` are fairly documented with Doxygen. Simply run:
+
+    make doc
+
+and open `doxygen/html/index.html` in your browser. You can navigate from there to all the TileDB header files.
+
 <a name="testing"/>
 # Testing
 
