@@ -89,22 +89,31 @@ properly substituting `<header paths>` with the appropriate paths to the header 
 
 On our test machine, the actual command was:
 
-    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 To create the **examples**, run:
 
-    make examples CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+    make examples CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 To run the **code tests**, run:
 
-    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j X
+    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
 
 # Test If It Works
 
-You can run the tutorial examples, e.g., you 
+Try running the [tutorial][tutorial-link] examples, e.g.:
 
+    ./examples/bin/release/tiledb_workspace_group_create
+
+should create a directory called `my_workspace` in your current working directory.
+
+Moreover, you can try running the current Google tests:
+
+  make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+
+which should show that all tests passed.
 
 [zlib-link]: http://www.zlib.net/
 [openssl-link]: https://www.openssl.org/
@@ -113,3 +122,4 @@ You can run the tutorial examples, e.g., you
 [google-test]: https://github.com/google/googletest
 [cmake-link]: https://cmake.org/
 [wget-link]: https://www.gnu.org/software/wget/
+[tutorial-link]: http://istc-bigdata.org/tiledb/tutorials/
