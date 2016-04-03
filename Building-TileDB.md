@@ -7,7 +7,11 @@ TileDB has been tested on **Ubuntu Linux** (v.14.04) and **Mac OS X El Capitan**
 * [zlib][zlib-link] (for compression)
 * [OpenSSL][openssl-link] (for the MD5 hash)
 * [OpenMP][openmp-link] (for parallel operations)
+
+### Other Programs
+
 * [Google Test][google-test] (for code testing)
+* [Doxygen][doxygen] (for code documentation)
 
 <a name=build-linux />
 # Build on Linux Ubuntu
@@ -124,3 +128,4 @@ which should show that all tests passed.
 [cmake-link]: https://cmake.org/
 [wget-link]: https://www.gnu.org/software/wget/
 [tutorial-link]: http://istc-bigdata.org/tiledb/tutorials/
+[doxygen]: http://www.stack.nl/~dimitri/doxygen/
