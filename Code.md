@@ -33,5 +33,7 @@ and open `doxygen/html/index.html` in your browser. You can navigate from there 
 <a name="testing"/>
 # Testing
 
+We have set up the Google Test infrastructure for code testing for TileDB. All the tests are in directory `test`. We will be constantly augmenting our tests in the future releases. To run the test, follow the instructions of the 
+
 [tiledb-website]: http://istc-bigdata.org/tiledb/ 
 [tiledb-tutorials]: http://istc-bigdata.org/tiledb/tutorials/
