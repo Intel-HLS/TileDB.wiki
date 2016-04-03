@@ -199,9 +199,13 @@ Then, create the **TileDB C API library** by running
 
 and properly substituting `<header paths>` with the appropriate paths to the header files of the installed libraries, `<library paths>` with the appropriate paths to the installed library binaries, and `X` with the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
-On our test machine, the actual command was:
+On one of our test machines, the actual command was:
 
     make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+
+whereas in another one it was:
+
+    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/Cellar/openssl/1.0.2d_1/include/  -j 4
 
 To create the **examples**, run:
 
