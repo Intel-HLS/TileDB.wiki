@@ -4,8 +4,8 @@ TODO
 
 # Suggest a Feature
 
-TODO
+We welcome suggestions about new features you may want to see in TileDB. Please contact Stavros Papadopoulos at 
 
 # Report a Bug
 
-TODO
+We welcome your feedback 
