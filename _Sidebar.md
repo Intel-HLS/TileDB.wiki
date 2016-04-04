@@ -10,6 +10,7 @@
  * [Organization][code-organization]
  * [Documentation][code-documentation]
  * [Testing][code-testing]
+* [**Contribute**][Contribute]
 * [**Troubleshooting**][Troubleshooting]
 
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
@@ -23,4 +24,5 @@
 [code-organization]: https://github.com/Intel-HLS/TileDB/wiki/Code#organization
 [code-documentation]: https://github.com/Intel-HLS/TileDB/wiki/Code#documentation
 [code-testing]: https://github.com/Intel-HLS/TileDB/wiki/Code#testing
+[contribute]: https://github.com/Intel-HLS/TileDB/wiki/Contribute
 [Troubleshooting]: https://github.com/Intel-HLS/TileDB/wiki/Troubleshooting
