@@ -1,1 +1,1 @@
-If you experience any problems with the TileDB installation or find any bugs, contact Stavros Papadopoulos at **<stavrosp@csail.mit.edu>** with email subject starting with **[TileDB-trouble]**.
+We are eager to hear your feedback on potential problems you are running into with the software, or suggestions about new features you may want to see in TileDB. You can raise your issues on the [TileDB GitHub Issues](https://github.com/Intel-HLS/TileDB/issues). Alternatively, you can contact us at <stavrosp@csail.mit.edu> with email subject [TileDB-trouble] or [TileDB-suggestion].
