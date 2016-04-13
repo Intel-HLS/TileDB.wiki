@@ -3,8 +3,8 @@ Here you can learn how to use the TileDB C Library when writing your own program
 First, build the TileDB library as described in the [Building TileDB][build-TileDB] section. Next, copy the TileDB header files and TileDB C library as follows (assuming that you built the library in release mode):
 
     sudo mkdir /usr/include/tiledb
-    sudo cp <local TileDB repo path>/core/incude/c_api/* /user/include/tiledb
-    sudo cp <local TileDB repo path>/core/release/libtiledb.a /user/lib
+    sudo cp <local TileDB repo path>/core/incude/c_api/* /usr/include/tiledb
+    sudo cp <local TileDB repo path>/core/release/libtiledb.a /usr/lib
 
 Now, let's create a simple program, called `my_program.cc`
 
