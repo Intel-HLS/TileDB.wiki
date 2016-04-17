@@ -12,7 +12,7 @@
  * [Testing][code-testing]
 * [**Contribute**][contribute]
  * [Development Strategy](https://github.com/Intel-HLS/TileDB/wiki/Contribute#strategy)
- * [How to Contribute Source Code](https://github.com/Intel-HLS/TileDB/wiki/Contribute#how-to-contribute)
+ * [How to Contribute Code](https://github.com/Intel-HLS/TileDB/wiki/Contribute#how-to-contribute)
 * [**Troubleshooting**][Troubleshooting]
 
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
