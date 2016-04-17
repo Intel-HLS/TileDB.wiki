@@ -6,7 +6,7 @@ We strongly encourage source code contributions. Observe that The TileDB consist
 It is recommended to perform small contributions at a time, e.g., one feature at a time, one bug fix at a time, etc. Please make sure you are always in sync with the **dev** branch, in order to avoid any merge conflicts.
 
 <a name=how-to-contribute />
-# How to Contribute Source Code
+# How to Contribute Code
 
 Please follow the simple procedure below:
 
