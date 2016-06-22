@@ -38,6 +38,6 @@ Then run the program:
     ./my_program
     TileDB Version: 0.1
 
-**Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the -fopenmp flag from the linking command.
+**Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the ``-fopenmp`` flag from the linking command.
 
 [build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
