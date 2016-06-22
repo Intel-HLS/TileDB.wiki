@@ -9,7 +9,7 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 
 * [zlib][zlib-link] (for compression)
 * [OpenSSL][openssl-link] (for the MD5 hash)
-* [MPI][mpi-link] (for multi-processing operations)
+* [MPI][mpich-link] (for multi-processing operations)
 * [OpenMP][openmp-link] (for multi-threaded operations)
 
 ### Other Software
@@ -22,12 +22,15 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 <a name=build-linux />
 # Build on Linux Ubuntu
 
-### Step 1 - Install zlib and OpenSSL
+### Step 1 - Install zlib, OpenSSL and MPI
 
 Simply run:
 
     sudo apt-get install zlib1g-dev
     sudo apt-get install libssl-dev
+    sudo apt-get install mpich
+
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively instal [OpenMP][openmpi-link].
 
 ### Step 2 - Install Google Test
 
@@ -244,7 +247,8 @@ which should show that all tests passed.
 [zlib-link]: http://www.zlib.net/
 [openssl-link]: https://www.openssl.org/
 [openmp-link]: http://openmp.org/
-[mpi-link]: https://www.mpich.org/
+[mpich-link]: https://www.mpich.org/
+[openmpi-link]: https://www.open-mpi.org/
 [homebrew]: http://brew.sh/
 [google-test]: https://github.com/google/googletest
 [cmake-link]: https://cmake.org/
