@@ -36,7 +36,7 @@ You can link the object file, creating the binary program, as follows:
 Then run the program:
 
     ./my_program
-    TileDB Version: 0.1
+    TileDB Version: 0.3.1
 
 **Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the ``-fopenmp`` flag from the linking command.
 
