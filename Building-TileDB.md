@@ -30,7 +30,7 @@ Simply run:
     sudo apt-get install libssl-dev
     sudo apt-get install mpich
 
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively instal [OpenMP][openmpi-link].
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMP][openmpi-link].
 
 ### Step 2 - Install Google Test
 
@@ -63,7 +63,7 @@ If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen
 
 ### Setp 4 - Clone the TileDB Repo
 
-Install `git` if have not already done so, by running:
+Install `git` if you have not already done so, by running:
 
     sudo apt-get install git
 
@@ -81,23 +81,27 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
 Then, create the **TileDB C API library** by running
 
-    make -j X
+    make CXX=mpic++ -j X
 
 where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
 On our test machine, the actual command was:
 
-    make -j 4
+    make CXX=mpic++ -j 4
 
 To create the **examples**, run:
 
-    make examples -j 4
+    make examples CXX=mpic++ -j 4
 
 To run the **code tests**, run:
 
-    make test -j 4
+    make test CXX=mpic++ -j 4
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+
+Note that the compiler may complain about missing OpenSSL and/or MPI header files, or the linker may complain about missing the corresponding libraries. In this case you may have to run:
+
+    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j 4
 
 You can create the **Doxygen documentation** by running:
 
