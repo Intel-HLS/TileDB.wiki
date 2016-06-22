@@ -27,17 +27,17 @@ Now, let's create a simple program, called `my_program.cc`
 
 You can compile this program as follows:
 
-    g++ -c my_program.cc -o my_program.o
+    mpic++ -c my_program.cc -o my_program.o
 
 You can link the object file, creating the binary program, as follows:
 
-    g++ my_program.o -o my_program -ltiledb -lz -lcrypto -fopenmp
+    mpic++ my_program.o -o my_program -ltiledb -lmpich -lz -lcrypto -fopenmp
 
 Then run the program:
 
     ./my_program
     TileDB Version: 0.1
 
-**Note:** The above would work on Linux Ubuntu. For Mac OS X, substitute `g++` with the new g++ compiler you installed as explained in the [Building TileDB][build-TileDB] section, e.g., `g++-5`.
+**Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the -fopenmp flag from the linking command.
 
 [build-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
