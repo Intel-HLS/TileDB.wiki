@@ -30,7 +30,7 @@ Simply run:
     sudo apt-get install libssl-dev
     sudo apt-get install mpich
 
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMP][openmpi-link].
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
 ### Step 2 - Install Google Test
 
