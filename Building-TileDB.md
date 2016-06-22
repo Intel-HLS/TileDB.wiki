@@ -1,7 +1,7 @@
 <a name=build-requirements />
 # Requirements
 
-TileDB has been tested on **Ubuntu Linux** (v.15.10) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.5.2.1 on Ubuntu and Homebrew g++ v.5.3.0 on Mac OS X.
+TileDB has been tested on **Ubuntu Linux** (v.15.10) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.5.2.1 on Ubuntu and Clang Apple LLVM version 7.3.0 on Mac OS X.
 
 ### Library Dependencies
 
@@ -9,7 +9,8 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 
 * [zlib][zlib-link] (for compression)
 * [OpenSSL][openssl-link] (for the MD5 hash)
-* [OpenMP][openmp-link] (for parallel operations)
+* [MPI][mpi-link] (for multi-processing operations)
+* [OpenMP][openmp-link] (for multi-threaded operations)
 
 ### Other Software
 
@@ -243,6 +244,7 @@ which should show that all tests passed.
 [zlib-link]: http://www.zlib.net/
 [openssl-link]: https://www.openssl.org/
 [openmp-link]: http://openmp.org/
+[mpi-link]: https://www.mpich.org/
 [homebrew]: http://brew.sh/
 [google-test]: https://github.com/google/googletest
 [cmake-link]: https://cmake.org/
