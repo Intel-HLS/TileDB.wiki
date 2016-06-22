@@ -242,9 +242,9 @@ Try running the [tutorial][tutorial-link] examples. For example,
 
 should create a directory called `my_workspace` in your current working directory.
 
-Moreover, you can try running the current Google tests:
+Moreover, you can try running the current Google tests, e.g.,
 
-    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make test CXX=mpic++ INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 which should show that all tests passed.
 
