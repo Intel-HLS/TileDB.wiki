@@ -114,7 +114,7 @@ Finally, you can **clean up** the built files by running:
 <a name=build-mac />
 # Build on Mac OS X
 
-Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, building TileDB as described above for Linux Ubuntu will fail. What you need to do first is to install another version of g++. We have tested TileDB with the **Homebrew version of g++**. 
+Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, the TileDB builder deactivates OpenMP under Mac OS X, which comes at some small performance cost (e.g., internal sorting is not parallel any more when loading unsorted sparse cells into an array).
 
 ### Step 1 - Install Homebrew
 
@@ -126,28 +126,17 @@ You can find the installation guidelines on its website, but an easy way to inst
 
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-### Step 2 - Install Homebrew g++
-
-(You may skip this step if you have a relatively recent g++ compiler installed with OpenMP support)
-
-Run the following command to install the Homebrew g++ version. Note that this may take a while (it took around 30 minutes on our test machine). Note that the `--without-multilib` flag is important: it will enable OpenMP for this compiler.
-
-    brew reinstall gcc --without-multilib
-
-This will install the Homebrew g++ version 5.3.0, which can be found here:
-
-    /usr/local/bin/g++-5
-
-Note that g++ is updated frequently so the g++ version number installed by Homebrew may be greater than 5.3.0.
-
-### Step 3 - Install zlib and OpenSSL
+### Step 2 - Install zlib, OpenSSL and MPI
 
 Simply run
 
     brew install lzlib
     brew install openssl
+    brew install mpich
 
-### Step 4 - Install Google Test
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
+
+### Step 3 - Install Google Test
 
 You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
 
@@ -159,10 +148,10 @@ Then get the [Google Test][google-test] development release:
     wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
     tar xf release-1.7.0.tar.gz
 
-Compile the sources. Make sure that the `CXX` and `CC` flags are set to your newly installed g++ and gcc compiler.
+Compile the sources:
 
     cd googletest-release-1.7.0
-    CXX=g++-5 CC=gcc-5 cmake .
+    cmake .
     make
 
 Move the header and library files:
@@ -177,13 +166,13 @@ Move the header and library files:
 
 This will reboot your system, and then you will be able to move the header and library files as described above.
 
-### Step 5 - Install Doxygen
+### Step 4 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     brew install doxygen
 
-### Setp 6 - Clone the TileDB Repo
+### Setp 5 - Clone the TileDB Repo
 
 Install `git` if have not already done so, by running:
 
@@ -195,7 +184,7 @@ Then, run:
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 7 - Build TileDB
+### Step 6 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -203,27 +192,27 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
 Then, create the **TileDB C API library** by running
 
-    make CXX=g++-5 INCLUDE_PATHS=<header paths> LIBRARY_PATHS=<library paths> -j X
+    make CXX=mpic++ -j X
 
-and properly substituting `<header paths>` with the appropriate paths to the header files of the installed libraries, `<library paths>` with the appropriate paths to the installed library binaries, and `X` with the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
-On one of our test machines, the actual command was:
+On our test machine, the actual command was:
 
-    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
-
-whereas in another one it was:
-
-    make CXX=g++-5 INCLUDE_PATHS=-I/usr/local/Cellar/openssl/1.0.2d_1/include/ -j 4
+    make CXX=mpic++ -j 4
 
 To create the **examples**, run:
 
-    make examples CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make examples CXX=mpic++ -j 4
 
 To run the **code tests**, run:
 
-    make test CXX=g++-5 INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make test CXX=mpic++ -j 4
 
 To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+
+Note that the compiler may complain about missing OpenSSL and/or MPI header files, or the linker may complain about missing the corresponding libraries. In this case you may have to run:
+
+    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j 4
 
 You can create the **Doxygen documentation** by running:
 
@@ -232,6 +221,18 @@ You can create the **Doxygen documentation** by running:
 Finally, you can **clean up** the built files by running:
 
     make clean
+
+### Step 7 - Proper Care for MPI
+
+If you attempt to run an MPI-based program with mpiexec, depending on the Mac OS X version, the program may fail with a weird message about the hostname. You need to do the following. First, go to the Sharing settings and make sure you enable SSH access. Then, set a proper host name by running:
+
+    sudo scutil HostName your-host-name
+
+where ``your-host-name`` is a name of your choice. Next, add ``127.0.0.1 your-host-name`` to the ``/etc/hosts/`` file. Finally, add your public key to the authorized keys file by running:
+
+    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+
+The above should do the trick.
 
 <a name=build-test />
 # Test If It Works
