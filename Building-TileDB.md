@@ -1,7 +1,7 @@
 <a name=build-requirements />
 # Requirements
 
-TileDB has been tested on **Ubuntu Linux** (v.15.10) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.5.2.1 on Ubuntu and Clang Apple LLVM version 7.3.0 on Mac OS X.
+TileDB has been tested on **Ubuntu Linux** (v.15.10) and **Mac OS X El Capitan** (v.10.11.2), but TileDB should work with any reasonably recent version of Linux Ubuntu or Mac OS X. Moreover, it has been tested with g++ v.5.3.0 on Ubuntu and Clang Apple LLVM version 7.3.0 on Mac OS X.
 
 ### Library Dependencies
 
