@@ -4,7 +4,7 @@ First, build the TileDB library as described in the [Building TileDB][build-Tile
 
     sudo mkdir /usr/include/tiledb
     sudo cp <local TileDB repo path>/core/include/c_api/* /usr/include/tiledb
-    sudo cp <local TileDB repo path>/core/release/libtiledb.a /usr/lib
+    sudo cp <local TileDB repo path>/core/lib/release/libtiledb.a /usr/lib
 
 Now, let's create a simple program, called `my_program.cc`
 
