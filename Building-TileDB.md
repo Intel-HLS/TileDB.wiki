@@ -97,7 +97,7 @@ To run the **code tests**, run:
 
     make test CXX=mpic++ -j 4
 
-To run in **debug** mode, add flag `BUILD=debug' (and optionally `VERBOSE=1` for printing debugging messages to stdout) to the ``make`` commands described above.  
+To run in **debug** mode, add flag ``BUILD=debug`` (and optionally ``VERBOSE=1`` for printing debugging messages to stdout) to the ``make`` commands described above.  
 
 Note that the compiler may complain about missing OpenSSL and/or MPI header files, or the linker may complain about missing the corresponding libraries. In this case you may have to run:
 
