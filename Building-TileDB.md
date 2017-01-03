@@ -101,7 +101,7 @@ To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose erro
 
 Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
 
-    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j 4
+    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
 
 You can create the **Doxygen documentation** by running:
 
