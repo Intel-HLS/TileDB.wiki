@@ -24,7 +24,7 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 * [Doxygen][doxygen] (for code documentation)
 
 <a name=build-linux />
-# Build on Linux Ubuntu
+# Build on Ubuntu Linux
 
 ### Step 1 - Install zlib, OpenSSL and MPI
 
@@ -85,27 +85,27 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
 Then, create the **TileDB C API library** by running
 
-    make CXX=mpic++ -j X
+    make -j X
 
 where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
 On our test machine, the actual command was:
 
-    make CXX=mpic++ -j 4
+    make -j 4
 
 To create the **examples**, run:
 
-    make examples CXX=mpic++ -j 4
+    make examples -j 4
 
 To run the **code tests**, run:
 
-    make test CXX=mpic++ -j 4
+    make test -j 4
 
-To run in **debug** mode, add flag ``BUILD=debug`` (and optionally ``VERBOSE=1`` for printing debugging messages to stdout) to the ``make`` commands described above.  
+To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``. Finally, to enable OpenMP for multi-threading, add flag ``OPENMP=1``.
 
-Note that the compiler may complain about missing OpenSSL and/or MPI header files, or the linker may complain about missing the corresponding libraries. In this case you may have to run:
+Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
 
-    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j 4
+    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j 4
 
 You can create the **Doxygen documentation** by running:
 
@@ -114,6 +114,12 @@ You can create the **Doxygen documentation** by running:
 Finally, you can **clean up** the built files by running:
 
     make clean
+
+### Step 6 - Proper Care for MPI
+
+Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
+
+    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j 4
 
 <a name=build-mac />
 # Build on Mac OS X
