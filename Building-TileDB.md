@@ -89,10 +89,6 @@ Then, create the **TileDB C API library** by running
 
 where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
-On our test machine, the actual command was:
-
-    make -j 4
-
 To create the **examples**, run:
 
     make examples -j 4
