@@ -23,7 +23,7 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 * [Google Test][google-test] (for code testing)
 * [Doxygen][doxygen] (for code documentation)
 
-<a name=build-linux />
+<a name=build-ubuntu />
 # Build on Ubuntu Linux
 
 ### Step 1 - Install zlib, OpenSSL and MPI
