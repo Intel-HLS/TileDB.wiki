@@ -91,11 +91,11 @@ where `X` is the number of jobs to run simultaneously (typically equal to the nu
 
 To create the **examples**, run:
 
-    make examples -j 4
+    make examples -j X
 
 To run the **code tests**, run:
 
-    make test -j 4
+    make test -j X
 
 To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``. Finally, to enable OpenMP for multi-threading, add flag ``OPENMP=1``.
 
