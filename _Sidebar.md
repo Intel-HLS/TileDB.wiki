@@ -2,7 +2,7 @@
 * [**Home**][home]
 * [**Building TileDB**][Building-TileDB]
  * [Requirements][build-requirements]
- * [Build on Linux Ubuntu][build-linux]
+ * [Build on Ubuntu Linux][build-linux]
  * [Build on Mac OS X][build-mac]
  * [Test If It Works][build-test]
 * [**Using the TileDB C Library**][Using-TileDB]
