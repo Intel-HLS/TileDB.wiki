@@ -198,27 +198,23 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
 Then, create the **TileDB C API library** by running
 
-    make CXX=mpic++ -j X
+    make -j X
 
 where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
 
-On our test machine, the actual command was:
-
-    make CXX=mpic++ -j 4
-
 To create the **examples**, run:
 
-    make examples CXX=mpic++ -j 4
+    make examples -j X
 
 To run the **code tests**, run:
 
-    make test CXX=mpic++ -j 4
+    make test -j X
 
-To run in **debug** mode, add flags `BUILD=debug VERBOSE=X` to the ``make`` commands described above, substituting `X` with 0, 1 or 2, depending on the debugging level you wish to have (0 means no printout messages, 1 means moderate printout messages, 2 means many printout messages).  
+To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``.  
 
-Note that the compiler may complain about missing OpenSSL and/or MPI header files, or the linker may complain about missing the corresponding libraries. In this case you may have to run:
+Note that the compiler may complain about missing OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
 
-    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j 4
+    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -230,7 +226,11 @@ Finally, you can **clean up** the built files by running:
 
 ### Step 7 - Proper Care for MPI
 
-If you attempt to run an MPI-based program with mpiexec, depending on the Mac OS X version, the program may fail with a weird message about the hostname. You need to do the following. First, go to the Sharing settings and make sure you enable SSH access. Then, set a proper host name by running:
+Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
+
+    make CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j X
+
+If you attempt to run an MPI-based program with mpiexec, depending on the Mac OS X version, the program may fail with a weird message about the hostname. You need to do the following. First, go to the ``System Preferences > Sharing`` settings and make sure you enable ``Remote Login``. Then, set a proper host name by running:
 
     sudo scutil HostName your-host-name
 
@@ -251,7 +251,7 @@ should create a directory called `my_workspace` in your current working director
 
 Moreover, you can try running the current Google tests, e.g.,
 
-    make test CXX=mpic++ INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make test INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
 
 which should show that all tests passed.
 
