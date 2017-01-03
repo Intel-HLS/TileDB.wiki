@@ -165,7 +165,7 @@ Move the header and library files:
     sudo mv include/gtest /usr/include/gtest
     sudo mv libgtest_main.a libgtest.a /usr/lib/
 
-**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to Utilities > Terminal from the menu at the top, and run the following commands:
+**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to ``Utilities > Terminal`` from the menu at the top, and run the following commands:
 
     csrutil disable
     reboot 
