@@ -19,7 +19,7 @@
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
 [Building-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB
 [build-requirements]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-requirements
-[build-ubuntu]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-linux
+[build-ubuntu]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-ubuntu
 [build-centos]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-centos
 [build-mac]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mac
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
