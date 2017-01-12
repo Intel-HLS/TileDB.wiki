@@ -27,16 +27,16 @@ Now, let's create a simple program, called `my_program.cc`
 
 You can compile this program as follows:
 
-    mpic++ -c my_program.cc -o my_program.o
+    g++ -c my_program.cc -o my_program.o
 
 You can link the object file, creating the binary program, as follows:
 
-    mpic++ my_program.o -o my_program -ltiledb -lmpich -lz -lcrypto -fopenmp
+    g++ my_program.o -o my_program -ltiledb -lmpich -lz -lcrypto -fopenmp
 
 Then run the program:
 
     ./my_program
-    TileDB Version: 0.3.4
+    TileDB Version: 0.4.0
 
 **Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the ``-fopenmp`` flag from the linking command.
 
