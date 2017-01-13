@@ -33,7 +33,7 @@ You first need to install two useful programs, [cmake][cmake-link] and [GNU wget
     sudo apt-get install cmake
     sudo apt-get install wget
 
-### Step 2 - Install zlib, OpenSSL, MPI and Gtest
+### Step 2 - Install zlib, OpenSSL, MPI and Google Test
 
 Simply run:
 
@@ -112,7 +112,7 @@ You first need to install two useful programs, [cmake][cmake-link] and [GNU wget
     sudo yum install cmake
     sudo yum install wget
 
-### Step 2 - Install zlib, OpenSSL, MPI and Gtest
+### Step 2 - Install zlib, OpenSSL, MPI and Google Test
 
 Simply run:
 
