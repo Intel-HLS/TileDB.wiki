@@ -5,7 +5,7 @@
  * [Build on Ubuntu Linux][build-ubuntu]
  * [Build on CentOS Linux][build-centos]
  * [Build on Mac OS X][build-mac]
- * [Proper Care for <PI][build-mpi]
+ * [Proper Care for MPI][build-mpi]
  * [Compiler Flags][build-flags]
  * [Test If It Works][build-test]
 * [**Using the TileDB C Library**][Using-TileDB]
@@ -25,6 +25,8 @@
 [build-centos]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-centos
 [build-mac]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mac
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
+[build-mpi]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mpi
+[build-flags]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-flags
 [Using-TileDB]: https://github.com/Intel-HLS/TileDB/wiki/Using-the-TileDB-C-Library
 [code]: https://github.com/Intel-HLS/TileDB/wiki/Code
 [code-organization]: https://github.com/Intel-HLS/TileDB/wiki/Code#organization
