@@ -124,24 +124,41 @@ You first need to install two useful programs, [cmake][cmake-link] and [GNU wget
     sudo yum install cmake
     sudo yum install wget
 
-### Step 2 - Install zlib, OpenSSL, MPI and Google Test
+### Step 2 - Install zlib, OpenSSL and MPI
 
 Simply run:
 
     sudo yum install zlib-devel
     sudo yum install openssl-devel
     sudo yum install mpich-devel
-    sudo yum install gtest-devel
 
 Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
-### Step 3 - Install Doxygen
+### Step 3 - Install Google Test
+
+Get the [Google Test][google-test] development release:
+
+    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
+    tar xf release-1.7.0.tar.gz
+
+Compile the sources:
+
+    cd googletest-release-1.7.0
+    cmake .
+    make
+
+Move the header and library files:
+
+    sudo mv include/gtest /usr/include/gtest
+    sudo mv libgtest_main.a libgtest.a /usr/lib/
+
+### Step 4 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     sudo yum install doxygen
 
-### Setp 4 - Clone the TileDB Repo
+### Setp 5 - Clone the TileDB Repo
 
 Install `git` if you have not already done so, by running:
 
@@ -153,7 +170,7 @@ Then, run:
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 5 - Build TileDB
+### Step 6 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -187,7 +204,7 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-### Step 6 - Proper Care for MPI
+### Step 7 - Proper Care for MPI
 
 Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
 
