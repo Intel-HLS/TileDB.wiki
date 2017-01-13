@@ -105,7 +105,7 @@ Assuming that you have installed MPI (mpich in our examples), you need to add so
 <a name=build-centos />
 # Build on CentOS Linux
 
-### Step 1 - cmake and wget
+### Step 1 - Install cmake and wget
 
 You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
 
