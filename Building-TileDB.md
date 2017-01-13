@@ -26,38 +26,23 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 <a name=build-ubuntu />
 # Build on Ubuntu Linux
 
-### Step 1 - Install zlib, OpenSSL and MPI
-
-Simply run:
-
-    sudo apt-get install zlib1g-dev
-    sudo apt-get install libssl-dev
-    sudo apt-get install mpich
-
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
-
-### Step 2 - Install Google Test
+### Step 1 - Install cmake and wget
 
 You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
 
     sudo apt-get install cmake
     sudo apt-get install wget
 
-Then get the [Google Test][google-test] development release:
+### Step 2 - Install zlib, OpenSSL, MPI and Gtest
 
-    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
-    tar xf release-1.7.0.tar.gz
+Simply run:
 
-Compile the sources: 
+    sudo apt-get install zlib1g-dev
+    sudo apt-get install libssl-dev
+    sudo apt-get install mpich
+    sudo apt-get install libgtest-dev
 
-    cd googletest-release-1.7.0
-    cmake .
-    make
-
-Move the header and library files:
-
-    sudo mv include/gtest /usr/include/gtest
-    sudo mv libgtest_main.a libgtest.a /usr/lib/
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
 ### Step 3 - Install Doxygen
 
@@ -120,38 +105,23 @@ Assuming that you have installed MPI (mpich in our examples), you need to add so
 <a name=build-centos />
 # Build on CentOS Linux
 
-### Step 1 - Install zlib, OpenSSL and MPI
-
-Simply run:
-
-    sudo yum install zlib-devel
-    sudo yum install openssl-devel
-    sudo yum install mpich-devel
-
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
-
-### Step 2 - Install Google Test
+### Step 1 - cmake and wget
 
 You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
 
     sudo yum install cmake
     sudo yum install wget
 
-Then get the [Google Test][google-test] development release:
+### Step 2 - Install zlib, OpenSSL, MPI and Gtest
 
-    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
-    tar xf release-1.7.0.tar.gz
+Simply run:
 
-Compile the sources: 
+    sudo yum install zlib-devel
+    sudo yum install openssl-devel
+    sudo yum install mpich-devel
+    sudo yum install gtest-devel
 
-    cd googletest-release-1.7.0
-    cmake .
-    make
-
-Move the header and library files:
-
-    sudo mv include/gtest /usr/include/gtest
-    sudo mv libgtest_main.a libgtest.a /usr/lib/
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
 ### Step 3 - Install Doxygen
 
@@ -226,7 +196,14 @@ You can find the installation guidelines on its website, but an easy way to inst
 
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-### Step 2 - Install zlib, OpenSSL and MPI
+### Step 2 - Install cmake and wget
+
+You also need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
+
+    brew install cmake
+    brew install wget
+
+### Step 3 - Install zlib, OpenSSL and MPI
 
 Simply run
 
@@ -236,14 +213,9 @@ Simply run
 
 Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
-### Step 3 - Install Google Test
+### Step 4 - Install Google Test
 
-You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
-
-    brew install cmake
-    brew install wget
-
-Then get the [Google Test][google-test] development release:
+Get the [Google Test][google-test] development release:
 
     wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
     tar xf release-1.7.0.tar.gz
@@ -266,13 +238,13 @@ Move the header and library files:
 
 This will reboot your system, and then you will be able to move the header and library files as described above.
 
-### Step 4 - Install Doxygen
+### Step 5 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     brew install doxygen
 
-### Setp 5 - Clone the TileDB Repo
+### Step 6 - Clone the TileDB Repo
 
 Install `git` if have not already done so, by running:
 
@@ -284,7 +256,7 @@ Then, run:
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 6 - Build TileDB
+### Step 7 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -318,7 +290,7 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-### Step 7 - Proper Care for MPI
+### Step 8 - Proper Care for MPI
 
 Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
 
