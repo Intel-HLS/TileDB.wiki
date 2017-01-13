@@ -388,7 +388,7 @@ where ``your-host-name`` is a name of your choice. Next, add ``127.0.0.1 your-ho
 The above should do the trick.
 
 <a name=build-flags />
-# Important compilation flags
+# Compilation Flags
 
 You can pass various flags to the compiler through ``make`` when building the TileDB library. Specifically:
 
