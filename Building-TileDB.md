@@ -10,6 +10,9 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 **Mandatory dependencies:**
 
 * [zlib][zlib-link] (for compression)
+* [LZ4][lz4-link] (for compression)
+* [Blosc][blosc-link] (for compression)
+* [Zstandard][zstd-link] (for compression)
 * [OpenSSL][openssl-link] (for the MD5 hash)
 
 **Optional dependencies:**
@@ -26,24 +29,55 @@ In case you wish to run the TileDB code tests, or generate the TileDB code docum
 <a name=build-ubuntu />
 # Build on Ubuntu Linux
 
-### Step 1 - Install cmake and wget
+### Step 1 - Install cmake, wget and git
 
-You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
+You first need to install three useful programs, [cmake][cmake-link], [GNU wget][wget-link] and [git][git-link]. Simply run:
 
     sudo apt-get install cmake
     sudo apt-get install wget
+    sudo apt-get install git
 
-### Step 2 - Install zlib, OpenSSL and MPI
+
+### Step 2 - Install zlib, OpenSSL, MPI and LZ4
 
 Simply run:
 
     sudo apt-get install zlib1g-dev
     sudo apt-get install libssl-dev
     sudo apt-get install mpich
+    sudo apt-get install liblz4-dev
 
 Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
-### Step 3 - Install Google Test
+### Step 3 - Install Blosc
+
+First clone the Blosc Github repo:
+
+    git clone https://github.com/Blosc/c-blosc.git
+
+Then run:
+
+    cd c-blosc
+    mkdir build
+    cd build
+    cmake -DCMAKE_INSTALL_PREFIX='/usr'
+    cmake --build .
+    ctest
+    sudo cmake --build . -- target install
+
+### Step 4 - Install Zstandard
+
+First get and unzip the build folder:
+
+    wget https://github.com/facebook/zstd/archive/v1.1.0.tar.gz
+    tar xf v1.1.0.tar.gz
+
+Then install the library:
+
+    cd zstd-1.0.0
+    sudo make install PREFIX='/usr'
+
+### Step 5 - Install Google Test
 
 First run:
 
@@ -56,25 +90,21 @@ This command does not create the library - you need to do some manual building. 
     sudo make
     sudo mv libgtest* /usr/lib/
 
-### Step 4 - Install Doxygen
+### Step 6 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
     sudo apt-get install doxygen
 
-### Step 5 - Clone the TileDB Repo
+### Step 7 - Clone the TileDB Repo
 
-Install `git` if you have not already done so, by running:
-
-    sudo apt-get install git
-
-Then, run:
+Run:
 
     git clone https://github.com/Intel-HLS/TileDB.git
 
 This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
 
-### Step 6 - Build TileDB
+### Step 8 - Build TileDB
 
 Now you are ready to build TileDB. First, enter the TileDB source file directory:
 
@@ -94,11 +124,9 @@ To run the **code tests**, run:
 
     make test -j X
 
-To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``. Finally, to enable OpenMP for multi-threading, add flag ``OPENMP=1``.
+Note that the compiler may complain about missing library header files, or the linker may complain about missing the corresponding library file. In this case you may have to run:
 
-Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
-
-    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
+    make INCLUDE_PATHS=-I<your-library-include-path> LIBRARY_PATHS=-L<your-library-lib-path> -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -108,139 +136,42 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-### Step 7 - Proper Care for MPI
-
-Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
-
-    make MPI=1 CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j X
-
 <a name=build-centos />
 # Build on CentOS Linux
 
-### Step 1 - Install cmake and wget
+### Step 1 - Install cmake, wget and git
 
-You first need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run:
+You first need to install two useful programs, [cmake][cmake-link], [GNU wget][wget-link] and [git][git-link]. Simply run:
 
     sudo yum install cmake
     sudo yum install wget
+    sudo yum install git
 
-### Step 2 - Install zlib, OpenSSL and MPI
+
+### Step 2 - Install zlib, OpenSSL, MPI, LZ4 and Blosc
 
 Simply run:
 
     sudo yum install zlib-devel
     sudo yum install openssl-devel
     sudo yum install mpich-devel
+    sudo yum install epel-release
+    sudo yum install lz4-devel
+    sudo yum install blosc-devel
 
 Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
 
-### Step 3 - Install Google Test
+### Step 3 - Install Zstandard
 
-Get the [Google Test][google-test] development release:
+First get and unzip the build folder:
 
-    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
-    tar xf release-1.7.0.tar.gz
+    wget https://github.com/facebook/zstd/archive/v1.1.0.tar.gz
+    tar xf v1.1.0.tar.gz
 
-Compile the sources:
+Then install the library:
 
-    cd googletest-release-1.7.0
-    cmake .
-    make
-
-Move the header and library files:
-
-    sudo mv include/gtest /usr/include/gtest
-    sudo mv libgtest_main.a libgtest.a /usr/lib/
-
-### Step 4 - Install Doxygen
-
-If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
-
-    sudo yum install doxygen
-
-### Setp 5 - Clone the TileDB Repo
-
-Install `git` if you have not already done so, by running:
-
-    sudo yum install git
-
-Then, run:
-
-    git clone https://github.com/Intel-HLS/TileDB.git
-
-This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
-
-### Step 6 - Build TileDB
-
-Now you are ready to build TileDB. First, enter the TileDB source file directory:
-
-    cd <TileDB source file directory path>
-
-Then, create the **TileDB C API library** by running
-
-    make -j X
-
-where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
-
-To create the **examples**, run:
-
-    make examples -j X
-
-To run the **code tests**, run:
-
-    make test -j X
-
-To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``. Finally, to enable OpenMP for multi-threading, add flag ``OPENMP=1``.
-
-Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
-
-    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
-
-You can create the **Doxygen documentation** by running:
-
-    make doc
-
-Finally, you can **clean up** the built files by running:
-
-    make clean
-
-### Step 7 - Proper Care for MPI
-
-Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
-
-    make MPI=1 CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j X
-
-<a name=build-mac />
-# Build on Mac OS X
-
-Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, the TileDB builder deactivates OpenMP under Mac OS X, which comes at some small performance cost (e.g., internal sorting is not parallel any more when loading unsorted sparse cells into an array).
-
-### Step 1 - Install Homebrew
-
-First, you need to install [Homebrew][homebrew], which is a package manager for Mac OS X. After installing Homebrew, you will be able to install packages to your Mac by running:
-
-    brew install <package-name>
-
-You can find the installation guidelines on its website, but an easy way to install Homebrew is by running the following command:
-
-    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-### Step 2 - Install cmake and wget
-
-You also need to install two useful programs, [cmake][cmake-link] and [GNU wget][wget-link]. Simply run
-
-    brew install cmake
-    brew install wget
-
-### Step 3 - Install zlib, OpenSSL and MPI
-
-Simply run
-
-    brew install lzlib
-    brew install openssl
-    brew install mpich
-
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
+    cd zstd-1.0.0
+    sudo make install PREFIX='/usr'
 
 ### Step 4 - Install Google Test
 
@@ -260,26 +191,15 @@ Move the header and library files:
     sudo mv include/gtest /usr/include/gtest
     sudo mv libgtest_main.a libgtest.a /usr/lib/
 
-**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to ``Utilities > Terminal`` from the menu at the top, and run the following commands:
-
-    csrutil disable
-    reboot 
-
-This will reboot your system, and then you will be able to move the header and library files as described above.
-
 ### Step 5 - Install Doxygen
 
 If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
 
-    brew install doxygen
+    sudo yum install doxygen
 
 ### Step 6 - Clone the TileDB Repo
 
-Install `git` if have not already done so, by running:
-
-    brew install git
-
-Then, run:
+Run:
 
     git clone https://github.com/Intel-HLS/TileDB.git
 
@@ -305,7 +225,138 @@ To run the **code tests**, run:
 
     make test -j X
 
-To run in **debug** mode, add flag ``BUILD=debug``. Also, to enable verbose error messages, add flag ``VERBOSE=1``.  
+Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
+
+    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
+
+You can create the **Doxygen documentation** by running:
+
+    make doc
+
+Finally, you can **clean up** the built files by running:
+
+    make clean
+
+<a name=build-mac />
+# Build on Mac OS X
+
+Mac OS X uses **Clang** as its default C++ compiler, which unfortunately does not support OpenMP. Therefore, the TileDB builder deactivates OpenMP under Mac OS X, which comes at some small performance cost (e.g., internal sorting is not parallel any more when loading unsorted sparse cells into an array).
+
+### Step 1 - Install Homebrew
+
+First, you need to install [Homebrew][homebrew], which is a package manager for Mac OS X. After installing Homebrew, you will be able to install packages to your Mac by running:
+
+    brew install <package-name>
+
+You can find the installation guidelines on its website, but an easy way to install Homebrew is by running the following command:
+
+    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+### Step 2 - Install cmake, wget and git
+
+You also need to install three useful programs, [cmake][cmake-link], [GNU wget][wget-link] and [git][git-link]. Simply run
+
+    brew install cmake
+    brew install wget
+    brew install git
+
+### Step 3 - Install zlib, OpenSSL, MPI and LZ4
+
+Simply run
+
+    brew install lzlib
+    brew install openssl
+    brew install mpich
+    brew install lz4
+
+Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
+
+### Step 4 - Install Blosc
+
+First clone the Blosc Github repo:
+
+    git clone https://github.com/Blosc/c-blosc.git
+
+Then run:
+
+    cd c-blosc
+    mkdir build
+    cd build
+    cmake -DCMAKE_INSTALL_PREFIX='/usr'
+    cmake --build .
+    ctest
+    sudo cmake --build . -- target install
+
+### Step 5 - Install Zstandard
+
+First get and unzip the build folder:
+
+    wget https://github.com/facebook/zstd/archive/v1.1.0.tar.gz
+    tar xf v1.1.0.tar.gz
+
+Then install the library:
+
+    cd zstd-1.0.0
+    sudo make install PREFIX='/usr'
+
+### Step 6 - Install Google Test
+
+Get the [Google Test][google-test] development release:
+
+    wget https://github.com/google/googletest/archive/release-1.7.0.tar.gz
+    tar xf release-1.7.0.tar.gz
+
+Compile the sources:
+
+    cd googletest-release-1.7.0
+    cmake .
+    make
+
+Move the header and library files:
+
+    sudo mv include/gtest /usr/include/gtest
+    sudo mv libgtest_main.a libgtest.a /usr/lib/
+
+**Note:** The last commands may not work on your Max OS due to Apple's System Integrity Protection. If that is the case, you need to reboot your system and press `cmd+r` while it is booting to enter the recovery mode. Then go to ``Utilities > Terminal`` from the menu at the top, and run the following commands:
+
+    csrutil disable
+    reboot 
+
+This will reboot your system, and then you will be able to move the header and library files as described above.
+
+### Step 7 - Install Doxygen
+
+If you wish to compile the TileDB code documentation, you need [Doxygen][doxygen]. Simply run:
+
+    brew install doxygen
+
+### Step 8 - Clone the TileDB Repo
+
+Run:
+
+    git clone https://github.com/Intel-HLS/TileDB.git
+
+This will create a directory `TileDB` in you current working directory, containing the TileDB source files.
+
+### Step 9 - Build TileDB
+
+Now you are ready to build TileDB. First, enter the TileDB source file directory:
+
+    cd <TileDB source file directory path>
+
+Then, create the **TileDB C API library** by running
+
+    make -j X
+
+where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+
+To create the **examples**, run:
+
+    make examples -j X
+
+To run the **code tests**, run:
+
+    make test -j X
 
 Note that the compiler may complain about missing OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
 
@@ -319,13 +370,14 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-### Step 8 - Proper Care for MPI
+<a name=build-mpi />
+# Proper Care for MPI
 
 Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
 
-    make MPI=1 CXX=mpic++ INCLUDE_PATHS="-I<your-openssl-include-path> -I<your-MPI-include-path>" LIBRARY_PATHS="-L<your-openssl-lib-path> -L<your-mpi-lib-path>" MPILIB=-lmpich -j X
+    make MPI=1 CXX=mpic++ MPILIB=-lmpich -j X
 
-If you attempt to run an MPI-based program with mpiexec, depending on the Mac OS X version, the program may fail with a weird message about the hostname. You need to do the following. First, go to the ``System Preferences > Sharing`` settings and make sure you enable ``Remote Login``. Then, set a proper host name by running:
+Specifically for Mac OS X and depending on its version, if you attempt to run an MPI-based program with mpiexec, the program may fail with a weird message about the hostname. You need to do the following. First, go to the ``System Preferences > Sharing`` settings and make sure you enable ``Remote Login``. Then, set a proper host name by running:
 
     sudo scutil HostName your-host-name
 
@@ -334,6 +386,21 @@ where ``your-host-name`` is a name of your choice. Next, add ``127.0.0.1 your-ho
     cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 
 The above should do the trick.
+
+<a name=build-flags />
+# Important compilation flags
+
+You can pass various flags to the compiler through ``make`` when building the TileDB library. Specifically:
+
+- To control the type of build, set ``BUILD=debug`` for debug mode, and ``BUILD=release`` for release mode (the default is release mode if you omit this flag).
+
+- To enable verbose error messages, add flag ``VERBOSE=1`` (the default is 0, i.e., no error messages). 
+
+- To enable OpenMP for multi-threading, add flag ``OPENMP=1`` (the default is 0, i.e., OpenMP is disabled). Note that OpenMP is not supported with Clang on Mac OS X.
+
+- TileDB needs your MAC address for creating certain folder names (this is important if you use TileDB in a parallel file system). The MAC address is typically retrieved through some network interface, e.g., "eth0" for late Ubuntu versions, and "en0" for Mac OS X. If your network interface is not "eth0" for Ubuntu or "en0" for Mac OS X, you need to find which interface carries your MAC address (by running ``ifconfig`` in terminal) and then set it with flag ``MAC_ADDRESS_INTERFACE``, e.g., ``MAC_ADDRESS_INTERFACE=em0``.
+
+- You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``COMPRESSION_LEVEL_GZIP``, ``COMPRESSION_LEVEL_ZSTD`` and ``COMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
 
 <a name=build-test />
 # Test If It Works
@@ -346,11 +413,15 @@ should create a directory called `my_workspace` in your current working director
 
 Moreover, you can try running the current Google tests, e.g.,
 
-    make test INCLUDE_PATHS=-I/usr/local/opt/openssl/include -j 4
+    make test -j 4
 
-which should show that all tests passed.
+which should show that all tests passed. 
 
 [zlib-link]: http://www.zlib.net/
+[lz4-link]: http://www.zlib.net/
+[blosc-link]: http://www.blosc.org/
+[zstd-link]: http://facebook.github.io/zstd/
+[git-link]: https://git-scm.com/
 [openssl-link]: https://www.openssl.org/
 [openmp-link]: http://openmp.org/
 [mpich-link]: https://www.mpich.org/
