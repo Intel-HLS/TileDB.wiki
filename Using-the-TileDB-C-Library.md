@@ -31,12 +31,12 @@ You can compile this program as follows:
 
 You can link the object file, creating the binary program, as follows:
 
-    g++ my_program.o -o my_program -ltiledb -lmpich -lz -lcrypto -fopenmp
+    g++ my_program.o -o my_program -ltiledb -lmpich -lz -lcrypto -lzstd -lblosc -llz4 -fopenmp
 
 Then run the program:
 
     ./my_program
-    TileDB Version: 0.4.0
+    TileDB Version: 0.5.0
 
 **Note:** The above works on Linux Ubuntu. On Mac OS X, simply remove the ``-fopenmp`` flag from the linking command.
 
