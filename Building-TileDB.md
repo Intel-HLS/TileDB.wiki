@@ -7,7 +7,7 @@ TileDB has been tested on **Ubuntu Linux** (v.15.10), **CentOS Linux** (v.7.3.16
 
 TileDB has minimal dependencies, relying only on the following standard libraries:
 
-**Mandatory dependencies:**
+**Required dependencies:**
 
 * [zlib][zlib-link] (for compression)
 * [LZ4][lz4-link] (for compression)
