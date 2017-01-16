@@ -18,11 +18,6 @@ TileDB has minimal dependencies, relying only on the following standard librarie
 **Optional dependencies:**
 * [MPI][mpich-link] (for multi-processing operations)
 * [OpenMP][openmp-link] (for multi-threaded operations)
-
-### Other Software
-
-In case you wish to run the TileDB code tests, or generate the TileDB code documentation, you will also need:
-
 * [Google Test][google-test] (for code testing)
 * [Doxygen][doxygen] (for code documentation)
 
