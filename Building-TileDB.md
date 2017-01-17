@@ -397,6 +397,8 @@ You can pass various flags to the compiler through ``make`` when building the Ti
 
 - You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``COMPRESSION_LEVEL_GZIP``, ``COMPRESSION_LEVEL_ZSTD`` and ``COMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
 
+- You can enable/disable parallel sort in the case of sparse arrays when you write in unsorted mode through flag ``USE_PARALLE_SORT``, e.g., ``USE_PARALLE_SORT=1`` enables the parallel sort. Note that parallel sort is disabled by default. 
+
 <a name=build-test />
 # Test If It Works
 
