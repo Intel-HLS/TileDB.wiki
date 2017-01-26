@@ -438,21 +438,6 @@ You can pass various flags to the compiler through ``make`` when building the Ti
 <a name=build-troubleshooting />
 # Build Troubleshooting
 
-<a name=build-test />
-# Test If It Works
-
-Try running the [tutorial][tutorial-link] examples. For example,
-
-    ./examples/bin/release/tiledb_workspace_group_create
-
-should create a directory called `my_workspace` in your current working directory.
-
-Moreover, you can try running the current Google tests, e.g.,
-
-    make test -j 4
-
-which should show that all tests passed. 
-
 [zlib-link]: http://www.zlib.net/
 [lz4-link]: http://www.zlib.net/
 [blosc-link]: http://www.blosc.org/
