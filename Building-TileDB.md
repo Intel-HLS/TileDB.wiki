@@ -126,9 +126,11 @@ This automatically finds all TileDB dependencies and creates the ``Makefile``. S
 
 where ``X`` is the practically the level of parallelism for ``make`` (e.g., we use ``4`` on our machine).
 
-To install the library, run
+To install the (static and shared) libraries, run
 
-    make install
+    sudo make install
+
+This typically installs the TileDB libraries in ``/usr/local/lib`` and the header files in ``/usr/local/include``.
 
 To create the **examples**, run:
 
@@ -146,7 +148,7 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-Please make sure to read the [Compilation Flags](build-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending your machine and preferences.
+Please make sure to read the [Compilation Flags](build-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending on your machine and preferences.
 
 <a name=build-centos />
 # Build on CentOS Linux
@@ -159,19 +161,23 @@ You first need to install two useful programs, [cmake][cmake-link], [GNU wget][w
     sudo yum install wget
     sudo yum install git
 
-
-### Step 2 - Install zlib, OpenSSL, MPI, LZ4 and Blosc
+### Step 2 - Install zlib, OpenSSL, LZ4, Blosc and MPI
 
 Simply run:
 
     sudo yum install zlib-devel
     sudo yum install openssl-devel
-    sudo yum install mpich-devel
     sudo yum install epel-release
     sudo yum install lz4-devel
     sudo yum install blosc-devel
 
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
+For MPI, you can either install [mpich][mpich-link] with
+
+    sudo yum install mpich-devel
+
+or [OpenMPI][openmpi-link] with
+
+    sudo yum install openmpi-devel
 
 ### Step 3 - Install Zstandard
 
@@ -223,11 +229,26 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
     cd <TileDB source file directory path>
 
-Then, create the **TileDB C API library** by running
+Then, create a new directory, say ``build``, and enter this directory:
+
+    mkdir build
+    cd build
+
+Next, run
+
+    cmake ..
+
+This automatically finds all TileDB dependencies and creates the ``Makefile``. Subsequently, create the **TileDB C library**:
 
     make -j X
 
-where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+where ``X`` is the practically the level of parallelism for ``make`` (e.g., we use ``4`` on our machine).
+
+To install the (static and shared) libraries, run
+
+    sudo make install
+
+This typically installs the TileDB libraries in ``/usr/local/lib`` and the header files in ``/usr/local/include``.
 
 To create the **examples**, run:
 
@@ -235,11 +256,7 @@ To create the **examples**, run:
 
 To run the **code tests**, run:
 
-    make test -j X
-
-Note that the compiler may complain about missing the OpenSSL header files, or the linker may complain about missing the corresponding library. In this case you may have to run:
-
-    make INCLUDE_PATHS=-I<your-openssl-include-path> LIBRARY_PATHS=-L<your-openssl-lib-path> -j X
+    make check -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -248,6 +265,8 @@ You can create the **Doxygen documentation** by running:
 Finally, you can **clean up** the built files by running:
 
     make clean
+
+Please make sure to read the [Compilation Flags](build-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending on your machine and preferences.
 
 <a name=build-mac />
 # Build on Mac OS X
