@@ -8,7 +8,6 @@
  * [Proper Care for MPI][build-mpi]
  * [Compilation Flags][build-flags]
  * [Build Troubleshooting][build-troubleshooting]
- * [Test If It Works][build-test]
 * [**Using the TileDB C Library**][Using-TileDB]
 * [**Code**][code]
  * [Organization][code-organization]
