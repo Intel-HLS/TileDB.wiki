@@ -111,11 +111,24 @@ Now you are ready to build TileDB. First, enter the TileDB source file directory
 
     cd <TileDB source file directory path>
 
-Then, create the **TileDB C API library** by running
+Then, create a new directory, say ``build``, and enter this directory:
+
+    mkdir build
+    cd build
+
+Next, run
+
+    cmake ..
+
+This automatically finds all TileDB dependencies and creates the ``Makefile``. Subsequently, create the **TileDB C library**:
 
     make -j X
 
-where `X` is the number of jobs to run simultaneously (typically equal to the number of available cores - this will speed up the make process significantly).
+where ``X`` is the practically the level of parallelism for ``make`` (e.g., we use ``4`` on our machine).
+
+To install the library, run
+
+    make install
 
 To create the **examples**, run:
 
@@ -123,11 +136,7 @@ To create the **examples**, run:
 
 To run the **code tests**, run:
 
-    make test -j X
-
-Note that the compiler may complain about missing library header files, or the linker may complain about missing the corresponding library file. In this case you may have to run:
-
-    make INCLUDE_PATHS=-I<your-library-include-path> LIBRARY_PATHS=-L<your-library-lib-path> -j X
+    make check -j X
 
 You can create the **Doxygen documentation** by running:
 
@@ -136,6 +145,8 @@ You can create the **Doxygen documentation** by running:
 Finally, you can **clean up** the built files by running:
 
     make clean
+
+Please make sure to read the [Compilation Flags](compilation-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending your machine and preferences.
 
 <a name=build-centos />
 # Build on CentOS Linux
@@ -404,6 +415,9 @@ You can pass various flags to the compiler through ``make`` when building the Ti
 - You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``COMPRESSION_LEVEL_GZIP``, ``COMPRESSION_LEVEL_ZSTD`` and ``COMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
 
 - You can enable/disable parallel sort in the case of sparse arrays when you write in unsorted mode through flag ``USE_PARALLE_SORT``, e.g., ``USE_PARALLE_SORT=1`` enables the parallel sort. Note that parallel sort is disabled by default. 
+
+<a name=build-troubleshooting />
+# Build Troubleshooting
 
 <a name=build-test />
 # Test If It Works
