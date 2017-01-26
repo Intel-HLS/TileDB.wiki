@@ -419,23 +419,6 @@ Finally, you can **clean up** the built files by running:
 
 Please make sure to read the [Compilation Flags](build-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending on your machine and preferences.
 
-<a name=build-mpi />
-# Proper Care for MPI
-
-Assuming that you have installed MPI (mpich in our examples), you need to add some extra flags upon making. Specifically, you need to run:
-
-    make MPI=1 CXX=mpic++ MPILIB=-lmpich -j X
-
-Specifically for Mac OS X and depending on its version, if you attempt to run an MPI-based program with mpiexec, the program may fail with a weird message about the hostname. You need to do the following. First, go to the ``System Preferences > Sharing`` settings and make sure you enable ``Remote Login``. Then, set a proper host name by running:
-
-    sudo scutil HostName your-host-name
-
-where ``your-host-name`` is a name of your choice. Next, add ``127.0.0.1 your-host-name`` to the ``/etc/hosts/`` file. Finally, add your public key to the authorized keys file by running:
-
-    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-
-The above should do the trick.
-
 <a name=build-flags />
 # Compilation Flags
 
@@ -463,6 +446,25 @@ You can pass various flags to the compiler through ``cmake`` before building the
 
 <a name=build-troubleshooting />
 # Build Troubleshooting
+
+**Trouble compiling TileDB with (mpich) MPI enabled in Mac OS X:** When building TileDB with ``make`` and using [mpich][mpich-link], if you see an error message complaining about the ``gfortran`` library missing, simply run:
+
+    brew reinstall gcc
+    brew reinstall mpich
+
+This should fix any potential inconsistencies between the gcc and mpich versions.
+
+**Trouble running (mpich) MPI programs in Mac OS X:** We came across the following problem in Mac OS X when we ran an MPI-based program with mpiexec (with the [mpich][mpich-link] version of MPI). The program failed with a weird message about the hostname. You need to do the following. First, go to the ``System Preferences > Sharing`` settings and make sure you enable ``Remote Login``. Then, set a proper host name by running:
+
+    sudo scutil HostName your-host-name
+
+where ``your-host-name`` is a name of your choice. Next, add ``127.0.0.1 your-host-name`` to the ``/etc/hosts/`` file. Finally, add your public key to the authorized keys file by running:
+
+    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+
+The above should do the trick.
+
+**Trouble running (openmpi) MPI programs in CentOS:** When running ([OpenMPI][openmpi-link]) MPI programs with ``mpirun`` in CentOS, we came across an error where the program was hanging on ``MPI_Init`` and then timed out with an error mentioning ``hfi_wait_for_device``. In this case, try to pass ``--mca pml ob1`` to the ``mpirun`` command. This fixed the problem on our machine.
 
 [zlib-link]: http://www.zlib.net/
 [lz4-link]: http://www.zlib.net/
