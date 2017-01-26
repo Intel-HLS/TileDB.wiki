@@ -5,7 +5,6 @@
  * [Build on Ubuntu Linux][build-ubuntu]
  * [Build on CentOS Linux][build-centos]
  * [Build on Mac OS X][build-mac]
- * [Proper Care for MPI][build-mpi]
  * [Compilation Flags][build-flags]
  * [Build Troubleshooting][build-troubleshooting]
 * [**Using the TileDB C Library**][Using-TileDB]
