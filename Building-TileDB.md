@@ -42,9 +42,11 @@ Simply run:
     sudo apt-get install liblz4-dev
 
 For MPI, you can either install [mpich][mpich-link] with
+
     sudo apt-get install mpich
 
 or [OpenMPI][openmpi-link] with
+
     sudo apt-get install libopenmpi-dev
 
 
