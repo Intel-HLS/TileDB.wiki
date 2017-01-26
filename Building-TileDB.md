@@ -428,7 +428,7 @@ You can pass various flags to ``cmake`` before building TileDB. Specifically:
 
 - To control the type of build, set ``-DCMAKE_BUILD_TYPE=Debug`` for debug mode, and ``DCMAKE_BUILD_TYPE=Release`` for release mode (the default is release mode if you omit this flag).
 
-- To enable verbose error messages, add flag ``TILEDB_VERBOSE=1`` (the default is 0, i.e., no error messages). 
+- To enable verbose error messages, add flag ``-DTILEDB_VERBOSE=1`` (the default is 0, i.e., no error messages). 
 
 - To enable MPI, use flag ``-DUSE_MPI=1``.
 
