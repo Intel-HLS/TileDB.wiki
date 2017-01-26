@@ -8,8 +8,8 @@ The code is organized into the following directories:
   The tutorial examples from the [TileDB website][tiledb-website]
 * `test`<br>
   Google tests for TileDB
-* `doxygen`<br>
-  Contains the code documentation for the TileDB core header files.
+* `doc`<br>
+  Contains the Doxygen configuration files.
 
 If you wish to dive into the implementation details of TileDB, we recommend the following steps:
 * **Step 1 - Learn the TileDB internal mechanics**<br>
@@ -28,7 +28,7 @@ All the header files in `core/include` are fairly documented with Doxygen. Simpl
 
     make doc
 
-and open `doxygen/html/index.html` in your browser. You can navigate from there to all the TileDB header files.
+in your build directory and open `doxygen/html/index.html` in your browser. You can navigate from there to all the TileDB header files.
 
 <a name="testing"/>
 # Testing
