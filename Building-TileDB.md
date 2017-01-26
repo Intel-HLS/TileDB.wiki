@@ -439,19 +439,27 @@ The above should do the trick.
 <a name=build-flags />
 # Compilation Flags
 
-You can pass various flags to the compiler through ``make`` when building the TileDB library. Specifically:
+You can pass various flags to the compiler through ``cmake`` before building the TileDB library. Specifically:
 
-- To control the type of build, set ``BUILD=debug`` for debug mode, and ``BUILD=release`` for release mode (the default is release mode if you omit this flag).
+- To change the default installation directory (typically ``/usr/local``), set ``-DCMAKE_INSTALL_PREFIX``. For instance, ``cmake -DCMAKE_INSTALL_PREFIX=/usr`` sets the installation library directory to ``/usr/lib`` and header directory to ``/usr/include``. Note that you will need to later ``make`` with ``sudo`` in case the installation directory needs proper permissions.
 
-- To enable verbose error messages, add flag ``VERBOSE=1`` (the default is 0, i.e., no error messages). 
+- To control the type of build, set ``-DCMAKE_BUILD_TYPE=Debug`` for debug mode, and ``DCMAKE_BUILD_TYPE=Release`` for release mode (the default is release mode if you omit this flag).
 
-- To enable OpenMP for multi-threading, add flag ``OPENMP=1`` (the default is 0, i.e., OpenMP is disabled). Note that OpenMP is not supported with Clang on Mac OS X.
+- To enable verbose error messages, add flag ``TILEDB_VERBOSE=1`` (the default is 0, i.e., no error messages). 
 
-- TileDB needs your MAC address for creating certain folder names (this is important if you use TileDB in a parallel file system). The MAC address is typically retrieved through some network interface, e.g., "eth0" for late Ubuntu versions, and "en0" for Mac OS X. If your network interface is not "eth0" for Ubuntu or "en0" for Mac OS X, you need to find which interface carries your MAC address (by running ``ifconfig`` in terminal) and then set it with flag ``MAC_ADDRESS_INTERFACE``, e.g., ``MAC_ADDRESS_INTERFACE=em0``.
+- To enable MPI, use flag ``-DUSE_MPI=1``.
 
-- You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``COMPRESSION_LEVEL_GZIP``, ``COMPRESSION_LEVEL_ZSTD`` and ``COMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
+- To enable OpenMP for multi-threading, add flag ``-DUSE_OPENMP=1`` (the default is 0, i.e., OpenMP is disabled). Note that OpenMP is not supported with Clang on Mac OS X and, thus, this flag will be ignored.
 
-- You can enable/disable parallel sort in the case of sparse arrays when you write in unsorted mode through flag ``USE_PARALLE_SORT``, e.g., ``USE_PARALLE_SORT=1`` enables the parallel sort. Note that parallel sort is disabled by default. 
+- TileDB needs your MAC address for creating certain folder names (this is important if you use TileDB in a parallel file system). The MAC address is typically retrieved through some network interface, e.g., "eth0" for late Ubuntu versions, and "en0" for Mac OS X. If your network interface is not "eth0" for Ubuntu or "en0" for Mac OS X, you need to find which interface carries your MAC address (by running ``ifconfig`` in terminal) and then set it with flag ``-DMAC_ADDRESS_INTERFACE``, e.g., ``cmake -DMAC_ADDRESS_INTERFACE=em0``.
+
+- You can tune the compression level of GZIP, Zstandard and Blosc by setting flags ``-DCOMPRESSION_LEVEL_GZIP``, ``-DCOMPRESSION_LEVEL_ZSTD`` and ``-DCOMPRESSION_LEVEL_BLOSC``, respectively. If you omit these flags, TileDB will use their respective defaults ones.
+
+- You can enable/disable parallel sort in the case of sparse arrays when you write in unsorted mode through flag ``-DUSE_PARALLE_SORT``, e.g., ``cmake -DUSE_PARALLE_SORT=1`` enables the parallel sort. Note that parallel sort is disabled by default. 
+
+- In case cmake does not find your (already installed) OpenSSL library (this usually happens in Mac OS X), you need to manually specify the OpenSSL root directory with flag ``-DOPENSSL_ROOT_DIR``.
+
+- In case you have multiple MPI compilers (e.g., both mpich and OpenMPI) and you need to choose a particular one, or in case cmake does not properly find your MPI compiler or library, depending on your machine, you may need to set one or more MPI flags that come with cmake, such as the following (use full paths): ``-DMPI_C_COMPILER``, ``-DMPI_CXX_COMPILER``, ``-DMPI_C_INCLUDE_PATH``, ``-DMPI_CXX_INCLUDE_PATH``, ``-DMPI_C_LIBRARIES``, and ``-DMPI_CXX_LIBRARIES``. Contact us if you need more help here.
 
 <a name=build-troubleshooting />
 # Build Troubleshooting
