@@ -33,16 +33,20 @@ You first need to install three useful programs, [cmake][cmake-link], [GNU wget]
     sudo apt-get install git
 
 
-### Step 2 - Install zlib, OpenSSL, MPI and LZ4
+### Step 2 - Install zlib, OpenSSL, LZ4 and MPI
 
 Simply run:
 
     sudo apt-get install zlib1g-dev
     sudo apt-get install libssl-dev
-    sudo apt-get install mpich
     sudo apt-get install liblz4-dev
 
-Note that we have tested with the [mpich][mpich-link] version of MPI, but one may alternatively install [OpenMPI][openmpi-link].
+For MPI, you can either install [mpich][mpich-link] with
+    sudo apt-get install mpich
+
+or [OpenMPI][openmpi-link] with
+    sudo apt-get install libopenmpi-dev
+
 
 ### Step 3 - Install Blosc
 
