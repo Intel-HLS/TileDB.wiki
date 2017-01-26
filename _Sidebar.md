@@ -6,7 +6,7 @@
  * [Build on CentOS Linux][build-centos]
  * [Build on Mac OS X][build-mac]
  * [Compilation Flags][build-flags]
- * [Build Troubleshooting][build-troubleshooting]
+ * [Troubleshooting][build-troubleshooting]
 * [**Using the TileDB C Library**][Using-TileDB]
 * [**Code**][code]
  * [Organization][code-organization]
