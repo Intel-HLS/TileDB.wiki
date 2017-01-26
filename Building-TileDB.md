@@ -146,7 +146,7 @@ Finally, you can **clean up** the built files by running:
 
     make clean
 
-Please make sure to read the [Compilation Flags](compilation-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending your machine and preferences.
+Please make sure to read the [Compilation Flags](build-flags) and [Build Troubleshooting](build-troubleshooting) sections below for some important information you may need depending your machine and preferences.
 
 <a name=build-centos />
 # Build on CentOS Linux
