@@ -422,7 +422,7 @@ Please make sure to read the [Compilation Flags](build-flags) and [Build Trouble
 <a name=build-flags />
 # Compilation Flags
 
-You can pass various flags to the compiler through ``cmake`` before building the TileDB library. Specifically:
+You can pass various flags to ``cmake`` before building TileDB. Specifically:
 
 - To change the default installation directory (typically ``/usr/local``), set ``-DCMAKE_INSTALL_PREFIX``. For instance, ``cmake -DCMAKE_INSTALL_PREFIX=/usr`` sets the installation library directory to ``/usr/lib`` and header directory to ``/usr/include``. Note that you will need to later ``make`` with ``sudo`` in case the installation directory needs proper permissions.
 
