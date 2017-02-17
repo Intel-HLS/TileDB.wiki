@@ -5,6 +5,7 @@
  * [Build on Ubuntu Linux][build-ubuntu]
  * [Build on CentOS Linux][build-centos]
  * [Build on Mac OS X][build-mac]
+ * [Build on Lustre][build-lustre]
  * [Compilation Flags][build-flags]
  * [Troubleshooting][build-troubleshooting]
 * [**Using the TileDB C Library**][Using-TileDB]
@@ -23,6 +24,7 @@
 [build-ubuntu]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-ubuntu
 [build-centos]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-centos
 [build-mac]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mac
+[build-lustre]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-lustre
 [build-test]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-test
 [build-mpi]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-mpi
 [build-flags]: https://github.com/Intel-HLS/TileDB/wiki/Building-TileDB#build-flags
