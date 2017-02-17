@@ -422,7 +422,7 @@ Please make sure to read the [Compilation Flags](build-flags) and [Troubleshooti
 <a name=build-lustre />
 # Build on Lustre
 
-TileDB runs on [Lustre](http://lustre.org/). Lustre is a parallel block-level file system (FS) enabling clients from multiple nodes to simultaneously read or write from the mounted directories. It is also compliant with POSIX which means local FS file control functions such as read(),write() and fcntl() works out of the box.
+TileDB runs on [Lustre](http://lustre.org/). Lustre is a parallel block-level file system (FS) enabling clients from multiple nodes to simultaneously read or write from the mounted directories. It is also compliant with POSIX which means local FS file control functions such as ``read``, ``write`` and ``fcntl`` work out of the box.
 
 TileDB uses POSIX file locks to ensure consistency. Lustre supports POSIX file locking semantics and exposes local (mount with ``-o localflock``) and cluster (mount with ``-o flock``) level consistent locking. Hence, to run TileDB on Lustre, it must be mounted with either of these options. If concurrent processes are writing to a file on the same node then consider mounting Lustre client with ``localflock`` instead of ``flock``. This reduces remote procedure calls to the Lustre metadata server.
 
