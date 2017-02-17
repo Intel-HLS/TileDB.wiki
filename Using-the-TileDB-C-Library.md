@@ -32,7 +32,7 @@ You can link the object file, creating the binary program, as follows:
 Then run the program:
 
     ./my_program
-    TileDB Version: 0.5.1
+    TileDB Version: 0.5.2
 
 The above should work given that the TileDB header files and libraries are in paths that your compiler can locate. Otherwise, make sure to include the TileDB header path with ``-I`` and the library path with ``-L`` when compiling and linking with TileDB. Also you may have to run
 
