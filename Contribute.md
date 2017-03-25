@@ -1,4 +1,5 @@
 <a name=strategy />
+
 # Development Strategy
 
 We strongly encourage source code contributions. Observe that The TileDB consists of two main branches, **master** and **dev**. The **master** branch is always in sync with the latest release, i.e., we never push code to that branch, unless we are publishing a new release. All code contributions must be performed on the **dev** branch. These contributions may be either minor edits and bug fixes, or new entire feature additions.
@@ -14,6 +15,7 @@ so that you commit *on top* of the up-to-date **dev** branch (without creating a
 Note that TileDB is released under the **MIT license**. For existing files that receive minor edits, we will not change the license or copyright. For new files you add, you can own the copyright. However, we strongly recommend to keep the MIT license, otherwise accepting your pull request may take significantly longer.
 
 <a name=how-to-contribute />
+
 # How to Contribute Code
 
 Please follow the simple procedure below:
