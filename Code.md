@@ -1,4 +1,5 @@
 <a name="organization"/>
+
 # Organization
 
 The code is organized into the following directories:
@@ -22,6 +23,7 @@ If you wish to dive into the implementation details of TileDB, we recommend the 
   For each C API function, follow the code and read through the rest of the files in `core/include` and `core/src`
 
 <a name="documentation"/>
+
 # Documentation
 
 All the header files in `core/include` are fairly documented with Doxygen. Simply run:
@@ -31,6 +33,7 @@ All the header files in `core/include` are fairly documented with Doxygen. Simpl
 in your build directory and open `doxygen/html/index.html` in your browser. You can navigate from there to all the TileDB header files.
 
 <a name="testing"/>
+
 # Testing
 
 We have set up the [Google Test][google-test] infrastructure for code testing for TileDB. All the tests are in directory `test`. We will be constantly augmenting our tests in the future releases. To run the tests, follow the instructions of the [Building TileDB][build-TileDB] section.
