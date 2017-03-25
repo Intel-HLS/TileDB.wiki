@@ -1,7 +1,7 @@
 # Table of Contents
 * [**Home**][home]
 * [**Building TileDB**][Building-TileDB]
-..* [Requirements][build-requirements]
+  * [Requirements][build-requirements]
  * [Build on Ubuntu Linux][build-ubuntu]
  * [Build on CentOS Linux][build-centos]
  * [Build on Mac OS X][build-mac]
