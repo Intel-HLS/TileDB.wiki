@@ -2,20 +2,20 @@
 * [**Home**][home]
 * [**Building TileDB**][Building-TileDB]
   * [Requirements][build-requirements]
- * [Build on Ubuntu Linux][build-ubuntu]
- * [Build on CentOS Linux][build-centos]
- * [Build on Mac OS X][build-mac]
- * [Build on Lustre][build-lustre]
- * [Compilation Flags][build-flags]
- * [Troubleshooting][build-troubleshooting]
+  * [Build on Ubuntu Linux][build-ubuntu]
+  * [Build on CentOS Linux][build-centos]
+  * [Build on Mac OS X][build-mac]
+  * [Build on Lustre][build-lustre]
+  * [Compilation Flags][build-flags]
+  * [Troubleshooting][build-troubleshooting]
 * [**Using the TileDB C Library**][Using-TileDB]
 * [**Code**][code]
- * [Organization][code-organization]
- * [Documentation][code-documentation]
- * [Testing][code-testing]
+  * [Organization][code-organization]
+  * [Documentation][code-documentation]
+  * [Testing][code-testing]
 * [**Contribute**][contribute]
- * [Development Strategy](https://github.com/Intel-HLS/TileDB/wiki/Contribute#strategy)
- * [How to Contribute Code](https://github.com/Intel-HLS/TileDB/wiki/Contribute#how-to-contribute)
+  * [Development Strategy](https://github.com/Intel-HLS/TileDB/wiki/Contribute#strategy)
+  * [How to Contribute Code](https://github.com/Intel-HLS/TileDB/wiki/Contribute#how-to-contribute)
 * [**Troubleshooting**][Troubleshooting]
 
 [home]: https://github.com/Intel-HLS/TileDB/wiki/Home
